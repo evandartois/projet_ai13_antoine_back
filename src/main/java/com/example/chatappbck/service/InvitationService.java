@@ -73,4 +73,13 @@ public class InvitationService {
                 .distinct()
                 .collect(Collectors.toList());
     }
+
+    public List<Canal> getCanauxInvitationsParUser(User user) {
+        return invitationRepository.findByDestinataire(user)
+                .stream()
+                .map(Invitation::getCanal)
+                .distinct()
+                .toList();
+    }
+
 }

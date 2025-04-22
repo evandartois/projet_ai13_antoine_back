@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/invitations")
+@RequestMapping("/api/invitations")
 @CrossOrigin(origins = "http://localhost:5173")
 public class InvitationRestController {
 
@@ -33,6 +33,7 @@ public class InvitationRestController {
         User expediteur = userService.getUserById(expediteurId).orElseThrow();
         User destinataire = userService.getUserById(destinataireId).orElseThrow();
         Canal canal = canalService.getCanalById(canalId).orElseThrow();
+
         Invitation invitation = invitationService.envoyerInvitation(expediteur, destinataire, canal);
         return ResponseEntity.ok(invitation);
     }
@@ -45,12 +46,14 @@ public class InvitationRestController {
 
     @PatchMapping("/{id}/accepter")
     public ResponseEntity<Invitation> accepter(@PathVariable Long id) {
-        return ResponseEntity.ok(invitationService.accepterInvitation(id));
+        Invitation invitation = invitationService.accepterInvitation(id);
+        return ResponseEntity.ok(invitation);
     }
 
     @PatchMapping("/{id}/refuser")
     public ResponseEntity<Invitation> refuser(@PathVariable Long id) {
-        return ResponseEntity.ok(invitationService.refuserInvitation(id));
+        Invitation invitation = invitationService.refuserInvitation(id);
+        return ResponseEntity.ok(invitation);
     }
 
     @DeleteMapping("/{id}")
@@ -66,4 +69,10 @@ public class InvitationRestController {
         return ResponseEntity.ok(canaux);
     }
 
+    @GetMapping("/all/{userId}")
+    public ResponseEntity<List<Canal>> getAllCanauxPourUser(@PathVariable Long userId) {
+        User user = userService.getUserById(userId).orElseThrow();
+        List<Canal> canaux = invitationService.getCanauxInvitationsParUser(user);
+        return ResponseEntity.ok(canaux);
+    }
 }
