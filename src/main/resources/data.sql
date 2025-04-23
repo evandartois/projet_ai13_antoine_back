@@ -28,7 +28,9 @@ CREATE TABLE canal (
                        description TEXT,
                        date_creation TIMESTAMP,
                        horaire TIMESTAMP,
-                       duree INT
+                       duree INT,
+                       admin_canal BIGINT,
+                       FOREIGN KEY (admin_canal) REFERENCES user_entity(id) ON DELETE SET NULL
 );
 
 -- =============================
@@ -48,46 +50,76 @@ CREATE TABLE invitation (
 );
 
 -- =============================
---  DONNÉES DE TEST : USERS
+--  DONNÉES DE TEST : USERS (20)
 -- =============================
 INSERT INTO user_entity (first_name, last_name, mail, password, admin, active, first_login) VALUES
-                                                                                                ('Jean', 'Dupont', 'jean.dupont@mail.com', '1234', FALSE, TRUE, TRUE),
-                                                                                                ('Claire', 'Martin', 'claire.martin@mail.com', '1234', TRUE, TRUE, TRUE),
-                                                                                                ('Luc', 'Durand', 'luc.durand@mail.com', '1234', FALSE, TRUE, TRUE),
-                                                                                                ('Emma', 'Bernard', 'emma.bernard@mail.com', '1234', FALSE, TRUE, TRUE),
-                                                                                                ('Léo', 'Lambert', 'leo.lambert@mail.com', '1234', FALSE, FALSE, TRUE),
-                                                                                                ('Sophie', 'Moreau', 'sophie.moreau@mail.com', 'azerty', TRUE, TRUE, TRUE),
-                                                                                                ('Hugo', 'Roche', 'hugo.roche@mail.com', 'hugo123', FALSE, TRUE, TRUE),
-                                                                                                ('Manon', 'Faure', 'manon.faure@mail.com', 'manonpass', FALSE, TRUE, TRUE),
-                                                                                                ('Thomas', 'Chevalier', 'thomas.chevalier@mail.com', '123456', TRUE, TRUE, TRUE),
-                                                                                                ('Inès', 'Perrot', 'ines.perrot@mail.com', 'ines456', FALSE, TRUE, TRUE);
+                                                                                                ('Julie', 'Lemoine', 'julie@mail.com', 'pw1', FALSE, TRUE, TRUE),
+                                                                                                ('Paul', 'Renard', 'paul@mail.com', 'pw2', TRUE, TRUE, TRUE),
+                                                                                                ('Alice', 'Granger', 'alice@mail.com', 'pw3', FALSE, TRUE, TRUE),
+                                                                                                ('Nicolas', 'Marchand', 'nicolas@mail.com', 'pw4', FALSE, TRUE, TRUE),
+                                                                                                ('Camille', 'Dubois', 'camille@mail.com', 'pw5', TRUE, TRUE, TRUE),
+                                                                                                ('Antoine', 'Petit', 'antoine@mail.com', 'pw6', FALSE, TRUE, TRUE),
+                                                                                                ('Chloé', 'Charpentier', 'chloe@mail.com', 'pw7', FALSE, TRUE, TRUE),
+                                                                                                ('David', 'Fernandez', 'david@mail.com', 'pw8', TRUE, TRUE, TRUE),
+                                                                                                ('Laura', 'Leroy', 'laura@mail.com', 'pw9', FALSE, TRUE, TRUE),
+                                                                                                ('Maxime', 'Picard', 'maxime@mail.com', 'pw10', FALSE, TRUE, TRUE),
+                                                                                                ('Lucie', 'Vallet', 'lucie@mail.com', 'pw11', FALSE, TRUE, TRUE),
+                                                                                                ('Simon', 'Morel', 'simon@mail.com', 'pw12', TRUE, TRUE, TRUE),
+                                                                                                ('Sabrina', 'Benoit', 'sabrina@mail.com', 'pw13', FALSE, TRUE, TRUE),
+                                                                                                ('Tom', 'Riviere', 'tom@mail.com', 'pw14', FALSE, TRUE, TRUE),
+                                                                                                ('Eva', 'Carpentier', 'eva@mail.com', 'pw15', FALSE, TRUE, TRUE),
+                                                                                                ('Olivier', 'Vidal', 'olivier@mail.com', 'pw16', FALSE, TRUE, TRUE),
+                                                                                                ('Isabelle', 'Robert', 'isabelle@mail.com', 'pw17', FALSE, TRUE, TRUE),
+                                                                                                ('Matthieu', 'Lopez', 'matthieu@mail.com', 'pw18', FALSE, TRUE, TRUE),
+                                                                                                ('Nina', 'Giraud', 'nina@mail.com', 'pw19', TRUE, TRUE, TRUE),
+                                                                                                ('Julien', 'Colin', 'julien@mail.com', 'pw20', FALSE, TRUE, TRUE);
 
 -- =============================
---  DONNÉES DE TEST : CANAUX
+--  DONNÉES DE TEST : CANAUX (20)
 -- =============================
-INSERT INTO canal (titre, description, date_creation, horaire, duree) VALUES
-                                                                          ('Canal Général', 'Discussion libre pour tous', '2025-04-20 10:00:00', '2025-04-20 10:00:00', 120),
-                                                                          ('Projet Backend', 'Coordination des développeurs Spring Boot', '2025-04-21 09:00:00', '2025-04-21 09:00:00', 90),
-                                                                          ('UX/UI', 'Retours sur le design', '2025-04-22 14:00:00', '2025-04-22 14:00:00', 60),
-                                                                          ('Frontend React', 'Frontend avec Tailwind & React', '2025-04-22 11:00:00', '2025-04-22 11:00:00', 75),
-                                                                          ('DevOps', 'CI/CD & Dockerisation', '2025-04-23 13:00:00', '2025-04-23 13:00:00', 100),
-                                                                          ('Sprints', 'Planification Agile', '2025-04-24 15:00:00', '2025-04-24 15:00:00', 50),
-                                                                          ('Revue de code', 'Commentaires de Pull Requests', '2025-04-25 16:00:00', '2025-04-25 16:00:00', 45),
-                                                                          ('Tests', 'Couverture & automatisation', '2025-04-26 09:00:00', '2025-04-26 09:00:00', 60),
-                                                                          ('Release', 'Préparation déploiement', '2025-04-27 17:00:00', '2025-04-27 17:00:00', 40),
-                                                                          ('Support', 'Réponses aux bugs & tickets', '2025-04-28 10:00:00', '2025-04-28 10:00:00', 30);
+INSERT INTO canal (titre, description, date_creation, horaire, duree, admin_canal) VALUES
+                                                                                       ('Général', 'Discussion libre', '2025-05-01 09:00:00', '2025-05-01 09:00:00', 60, 1),
+                                                                                       ('Backend', 'Développement Backend', '2025-05-02 10:00:00', '2025-05-02 10:00:00', 90, 2),
+                                                                                       ('UI/UX', 'Design discussions', '2025-05-03 14:00:00', '2025-05-03 14:00:00', 60, 3),
+                                                                                       ('Marketing', 'Stratégies Marketing', '2025-05-04 11:00:00', '2025-05-04 11:00:00', 75, 4),
+                                                                                       ('DevOps', 'CI/CD pipelines', '2025-05-05 13:00:00', '2025-05-05 13:00:00', 80, 5),
+                                                                                       ('Sprints', 'Réunions Sprint', '2025-05-06 15:00:00', '2025-05-06 15:00:00', 45, 6),
+                                                                                       ('Tests', 'Tests unitaires & e2e', '2025-05-07 08:30:00', '2025-05-07 08:30:00', 50, 7),
+                                                                                       ('Frontend', 'React/Vue discussions', '2025-05-08 16:00:00', '2025-05-08 16:00:00', 70, 8),
+                                                                                       ('Release', 'Release planning', '2025-05-09 12:00:00', '2025-05-09 12:00:00', 60, 9),
+                                                                                       ('Support', 'Gestion tickets', '2025-05-10 17:00:00', '2025-05-10 17:00:00', 40, 10),
+                                                                                       ('Social', 'Évènements internes', '2025-05-11 10:00:00', '2025-05-11 10:00:00', 45, 11),
+                                                                                       ('RH', 'Recrutement', '2025-05-12 11:00:00', '2025-05-12 11:00:00', 60, 12),
+                                                                                       ('Finance', 'Suivi budget', '2025-05-13 15:00:00', '2025-05-13 15:00:00', 75, 13),
+                                                                                       ('Qualité', 'Amélioration continue', '2025-05-14 14:00:00', '2025-05-14 14:00:00', 50, 14),
+                                                                                       ('Analytics', 'Données utilisateur', '2025-05-15 10:30:00', '2025-05-15 10:30:00', 40, 15),
+                                                                                       ('Mobile', 'App mobile', '2025-05-16 09:30:00', '2025-05-16 09:30:00', 60, 16),
+                                                                                       ('International', 'Stratégie globale', '2025-05-17 14:30:00', '2025-05-17 14:30:00', 90, 17),
+                                                                                       ('Légal', 'Conformité & RGPD', '2025-05-18 13:15:00', '2025-05-18 13:15:00', 30, 18),
+                                                                                       ('Accessibilité', 'Standards WAI', '2025-05-19 15:30:00', '2025-05-19 15:30:00', 40, 19),
+                                                                                       ('Innovation', 'Tech & veille', '2025-05-20 11:00:00', '2025-05-20 11:00:00', 60, 20);
 
 -- =============================
---  DONNÉES DE TEST : INVITATIONS
+--  DONNÉES DE TEST : INVITATIONS (20)
 -- =============================
 INSERT INTO invitation (date_invitation, accepte, vu, canal_id, expediteur_id, destinataire_id) VALUES
-                                                                                                    ('2025-04-20 11:00:00', FALSE, FALSE, 1, 1, 3),
-                                                                                                    ('2025-04-21 10:00:00', TRUE, TRUE, 2, 1, 2),
-                                                                                                    ('2025-04-22 14:30:00', FALSE, TRUE, 3, 4, 5),
-                                                                                                    ('2025-04-22 15:00:00', TRUE, TRUE, 4, 2, 6),
-                                                                                                    ('2025-04-23 08:00:00', TRUE, TRUE, 5, 1, 7),
-                                                                                                    ('2025-04-23 09:00:00', FALSE, FALSE, 6, 3, 8),
-                                                                                                    ('2025-04-23 10:00:00', TRUE, TRUE, 7, 2, 9),
-                                                                                                    ('2025-04-23 11:00:00', TRUE, TRUE, 8, 3, 10),
-                                                                                                    ('2025-04-23 12:00:00', TRUE, FALSE, 9, 5, 3),
-                                                                                                    ('2025-04-23 13:00:00', FALSE, FALSE, 10, 6, 4);
+                                                                                                    ('2025-05-01 10:00:00', TRUE, TRUE, 1, 1, 2),
+                                                                                                    ('2025-05-02 11:00:00', FALSE, FALSE, 2, 2, 3),
+                                                                                                    ('2025-05-03 09:30:00', TRUE, TRUE, 3, 3, 4),
+                                                                                                    ('2025-05-04 13:00:00', FALSE, TRUE, 4, 4, 5),
+                                                                                                    ('2025-05-05 12:00:00', TRUE, TRUE, 5, 5, 6),
+                                                                                                    ('2025-05-06 14:00:00', TRUE, TRUE, 6, 6, 7),
+                                                                                                    ('2025-05-07 15:30:00', FALSE, FALSE, 7, 7, 8),
+                                                                                                    ('2025-05-08 09:00:00', TRUE, TRUE, 8, 8, 9),
+                                                                                                    ('2025-05-09 16:30:00', TRUE, FALSE, 9, 9, 10),
+                                                                                                    ('2025-05-10 18:00:00', FALSE, FALSE, 10, 10, 11),
+                                                                                                    ('2025-05-11 10:30:00', TRUE, TRUE, 11, 11, 12),
+                                                                                                    ('2025-05-12 09:15:00', TRUE, TRUE, 12, 12, 13),
+                                                                                                    ('2025-05-13 11:00:00', FALSE, TRUE, 13, 13, 14),
+                                                                                                    ('2025-05-14 10:00:00', TRUE, TRUE, 14, 14, 15),
+                                                                                                    ('2025-05-15 14:00:00', TRUE, TRUE, 15, 15, 16),
+                                                                                                    ('2025-05-16 13:00:00', FALSE, FALSE, 16, 16, 17),
+                                                                                                    ('2025-05-17 15:45:00', TRUE, TRUE, 17, 17, 18),
+                                                                                                    ('2025-05-18 09:00:00', FALSE, TRUE, 18, 18, 19),
+                                                                                                    ('2025-05-19 16:30:00', TRUE, TRUE, 19, 19, 20),
+                                                                                                    ('2025-05-20 17:45:00', FALSE, FALSE, 20, 20, 1);

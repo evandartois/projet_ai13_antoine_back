@@ -3,6 +3,7 @@ package com.example.chatappbck.rest;
 import com.example.chatappbck.model.Canal;
 import com.example.chatappbck.model.Invitation;
 import com.example.chatappbck.model.User;
+import com.example.chatappbck.repository.InvitationRepository;
 import com.example.chatappbck.service.CanalService;
 import com.example.chatappbck.service.InvitationService;
 import com.example.chatappbck.service.UserService;
@@ -11,20 +12,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
 @RequestMapping("/api/invitations")
 @CrossOrigin(origins = "http://localhost:5173")
 public class InvitationRestController {
 
-    @Autowired
-    private InvitationService invitationService;
-
-    @Autowired
-    private UserService userService;
-
-    @Autowired
-    private CanalService canalService;
+    @Autowired private InvitationService invitationService;
+    @Autowired private UserService userService;
+    @Autowired private CanalService canalService;
+    @Autowired private InvitationRepository invitationRepository;
 
     @PostMapping
     public ResponseEntity<Invitation> envoyerInvitation(@RequestParam Long expediteurId,
@@ -44,6 +40,35 @@ public class InvitationRestController {
         return ResponseEntity.ok(invitationService.getInvitationsPourUser(user));
     }
 
+    @GetMapping("/expediteur/{userId}")
+    public ResponseEntity<List<Invitation>> getInvitationsExpediteur(@PathVariable Long userId) {
+        User user = userService.getUserById(userId).orElseThrow();
+        List<Invitation> invitations = invitationRepository.findByExpediteur(user);
+        return ResponseEntity.ok(invitations);
+    }
+
+    @GetMapping("/accepted/{userId}")
+    public ResponseEntity<List<Invitation>> getInvitationsAcceptees(@PathVariable Long userId) {
+        User user = userService.getUserById(userId).orElseThrow();
+        List<Invitation> invites = invitationService.getInvitationsAcceptees(user);
+        return ResponseEntity.ok(invites);
+    }
+
+    @GetMapping("/accepted-canaux/{userId}")
+    public ResponseEntity<List<Canal>> getCanauxAcceptes(@PathVariable Long userId) {
+        User user = userService.getUserById(userId).orElseThrow();
+        List<Canal> canaux = invitationService.getCanauxAcceptesParUser(user);
+        return ResponseEntity.ok(canaux);
+    }
+
+    // Ici ce sont les invitations en attente
+    @GetMapping("/pending/{userId}")
+    public ResponseEntity<List<Invitation>> getInvitationsNonAcceptees(@PathVariable Long userId) {
+        User user = userService.getUserById(userId).orElseThrow();
+        List<Invitation> nonAcceptees = invitationService.getInvitationsNonAcceptees(user);
+        return ResponseEntity.ok(nonAcceptees);
+    }
+
     @PatchMapping("/{id}/accepter")
     public ResponseEntity<Invitation> accepter(@PathVariable Long id) {
         Invitation invitation = invitationService.accepterInvitation(id);
@@ -60,13 +85,6 @@ public class InvitationRestController {
     public ResponseEntity<Void> supprimer(@PathVariable Long id) {
         invitationService.supprimerInvitation(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @GetMapping("/accepted/{userId}")
-    public ResponseEntity<List<Canal>> getCanauxAcceptes(@PathVariable Long userId) {
-        User user = userService.getUserById(userId).orElseThrow();
-        List<Canal> canaux = invitationService.getCanauxAcceptesParUser(user);
-        return ResponseEntity.ok(canaux);
     }
 
     @GetMapping("/all/{userId}")

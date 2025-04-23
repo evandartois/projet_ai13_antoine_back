@@ -31,7 +31,9 @@ public class CanalRestController {
     }
 
     @PostMapping
-    public ResponseEntity<Canal> create(@RequestBody Canal canal) {
+    public ResponseEntity<Canal> create(@RequestParam Long adminId, @RequestBody Canal canal) {
+        User programmateur = userService.getUserById(adminId).orElseThrow();
+        canal.setProgrammateur(programmateur);
         return ResponseEntity.ok(canalService.createCanal(canal));
     }
 
@@ -52,6 +54,13 @@ public class CanalRestController {
     public ResponseEntity<List<Canal>> getCanauxAcceptes(@PathVariable Long userId) {
         User user = userService.getUserById(userId).orElseThrow();
         List<Canal> canaux = invitationService.getCanauxAcceptesParUser(user);
+        return ResponseEntity.ok(canaux);
+    }
+
+    @GetMapping("/programmateur/{userId}")
+    public ResponseEntity<List<Canal>> getCanauxProgrammesParUser(@PathVariable Long userId) {
+        User user = userService.getUserById(userId).orElseThrow();
+        List<Canal> canaux = canalService.getCanauxProgrammesPar(user);
         return ResponseEntity.ok(canaux);
     }
 }

@@ -23,8 +23,9 @@ public interface InvitationRepository extends JpaRepository<Invitation, Long> {
     Invitation findByDestinataireAndCanal(User destinataire, Canal canal);
 
 
+
     List<Invitation> findByDestinataireAndAccepteTrue(User destinataire);
 
 
-
+    List<Invitation> findByDestinataireAndAccepteFalse(User user);
 }

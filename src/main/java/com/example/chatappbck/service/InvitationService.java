@@ -82,4 +82,22 @@ public class InvitationService {
                 .toList();
     }
 
+    public List<Canal> getCanauxCreesParUser(User user) {
+        return invitationRepository.findByExpediteur(user).stream()
+                .map(Invitation::getCanal)
+                .distinct()
+                .toList();
+    }
+
+    public List<Invitation> getInvitationsAcceptees(User user) {
+        return invitationRepository.findByDestinataireAndAccepteTrue(user);
+    }
+
+    public List<Invitation> getInvitationsNonAcceptees(User user) {
+        return invitationRepository.findByDestinataireAndAccepteFalse(user);
+    }
+
+    public List<Invitation> getInvitationsExpediteur(User user){
+        return invitationRepository.findByExpediteur(user);
+    }
 }
