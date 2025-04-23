@@ -1,13 +1,11 @@
 package com.example.chatappbck.service;
 
-import com.example.chatappbck.model.Canal;
 import com.example.chatappbck.model.User;
 import com.example.chatappbck.repository.CanalRepository;
 import com.example.chatappbck.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -64,11 +62,12 @@ public class UserService {
     }
 
     // Activer un utilisateur
-    public void activerUser(Long id) {
+    public User activerUser(Long id) {
         userRepository.findById(id).ifPresent(user -> {
             user.setActive(true);
             userRepository.save(user);
         });
+        return null;
     }
 
 

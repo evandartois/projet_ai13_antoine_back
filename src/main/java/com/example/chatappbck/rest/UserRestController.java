@@ -23,6 +23,12 @@ public class UserRestController {
         return ResponseEntity.ok(savedUser); // ← ça doit retourner le user enregistré
     }
 
+    @PatchMapping("/{id}/activer")
+    public ResponseEntity<User> activerUser(@PathVariable Long id) {
+        userService.activerUser(id);
+        return ResponseEntity.ok().build();
+    }
+
 
 
     @DeleteMapping("/{id}")
