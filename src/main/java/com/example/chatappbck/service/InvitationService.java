@@ -100,4 +100,13 @@ public class InvitationService {
     public List<Invitation> getInvitationsExpediteur(User user){
         return invitationRepository.findByExpediteur(user);
     }
+
+    public List<User> getDestinatairesDuCanal(Long canalId) {
+        List<Invitation> invitations = invitationRepository.findByCanalIdAndAccepteTrue(canalId);
+        return invitations.stream()
+                .map(Invitation::getDestinataire)
+                .collect(Collectors.toList());
+    }
+
+
 }

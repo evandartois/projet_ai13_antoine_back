@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/canaux")
@@ -57,10 +58,20 @@ public class CanalRestController {
         return ResponseEntity.ok(canaux);
     }
 
+
     @GetMapping("/programmateur/{userId}")
     public ResponseEntity<List<Canal>> getCanauxProgrammesParUser(@PathVariable Long userId) {
         User user = userService.getUserById(userId).orElseThrow();
         List<Canal> canaux = canalService.getCanauxProgrammesPar(user);
         return ResponseEntity.ok(canaux);
     }
+    @GetMapping("/{id}/expediteur")
+    public ResponseEntity<User> getExpediteurCanal(@PathVariable Long id) {
+        Optional<Canal> canalOpt = canalService.getCanalById(id); // À adapter selon ton service
+        if (canalOpt.isEmpty() || canalOpt.get().getProgrammateur() == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(canalOpt.get().getProgrammateur());
+    }
+
 }

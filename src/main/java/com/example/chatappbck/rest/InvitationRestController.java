@@ -40,6 +40,14 @@ public class InvitationRestController {
         return ResponseEntity.ok(invitationService.getInvitationsPourUser(user));
     }
 
+    @GetMapping("/{canalId}/destinataires")
+    public ResponseEntity<List<User>> getDestinatairesByCanal(@PathVariable Long canalId) {
+        List<User> participants = invitationService.getDestinatairesDuCanal(canalId);
+        return ResponseEntity.ok(participants);
+    }
+
+
+
     @GetMapping("/expediteur/{userId}")
     public ResponseEntity<List<Invitation>> getInvitationsExpediteur(@PathVariable Long userId) {
         User user = userService.getUserById(userId).orElseThrow();

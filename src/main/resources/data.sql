@@ -16,7 +16,8 @@ CREATE TABLE user_entity (
                              password VARCHAR(255) NOT NULL,
                              admin BOOLEAN DEFAULT FALSE,
                              active BOOLEAN DEFAULT TRUE,
-                             first_login BOOLEAN DEFAULT TRUE
+                             first_login BOOLEAN DEFAULT TRUE,
+                             avatar_url TEXT
 );
 
 -- =============================
@@ -52,27 +53,30 @@ CREATE TABLE invitation (
 -- =============================
 --  DONNÉES DE TEST : USERS (20)
 -- =============================
-INSERT INTO user_entity (first_name, last_name, mail, password, admin, active, first_login) VALUES
-                                                                                                ('Julie', 'Lemoine', 'julie@mail.com', 'pw1', FALSE, TRUE, TRUE),
-                                                                                                ('Paul', 'Renard', 'paul@mail.com', 'pw2', TRUE, TRUE, TRUE),
-                                                                                                ('Alice', 'Granger', 'alice@mail.com', 'pw3', FALSE, TRUE, TRUE),
-                                                                                                ('Nicolas', 'Marchand', 'nicolas@mail.com', 'pw4', FALSE, TRUE, TRUE),
-                                                                                                ('Camille', 'Dubois', 'camille@mail.com', 'pw5', TRUE, TRUE, TRUE),
-                                                                                                ('Antoine', 'Petit', 'antoine@mail.com', 'pw6', FALSE, TRUE, TRUE),
-                                                                                                ('Chloé', 'Charpentier', 'chloe@mail.com', 'pw7', FALSE, TRUE, TRUE),
-                                                                                                ('David', 'Fernandez', 'david@mail.com', 'pw8', TRUE, TRUE, TRUE),
-                                                                                                ('Laura', 'Leroy', 'laura@mail.com', 'pw9', FALSE, TRUE, TRUE),
-                                                                                                ('Maxime', 'Picard', 'maxime@mail.com', 'pw10', FALSE, TRUE, TRUE),
-                                                                                                ('Lucie', 'Vallet', 'lucie@mail.com', 'pw11', FALSE, TRUE, TRUE),
-                                                                                                ('Simon', 'Morel', 'simon@mail.com', 'pw12', TRUE, TRUE, TRUE),
-                                                                                                ('Sabrina', 'Benoit', 'sabrina@mail.com', 'pw13', FALSE, TRUE, TRUE),
-                                                                                                ('Tom', 'Riviere', 'tom@mail.com', 'pw14', FALSE, TRUE, TRUE),
-                                                                                                ('Eva', 'Carpentier', 'eva@mail.com', 'pw15', FALSE, TRUE, TRUE),
-                                                                                                ('Olivier', 'Vidal', 'olivier@mail.com', 'pw16', FALSE, TRUE, TRUE),
-                                                                                                ('Isabelle', 'Robert', 'isabelle@mail.com', 'pw17', FALSE, TRUE, TRUE),
-                                                                                                ('Matthieu', 'Lopez', 'matthieu@mail.com', 'pw18', FALSE, TRUE, TRUE),
-                                                                                                ('Nina', 'Giraud', 'nina@mail.com', 'pw19', TRUE, TRUE, TRUE),
-                                                                                                ('Julien', 'Colin', 'julien@mail.com', 'pw20', FALSE, TRUE, TRUE);
+-- =============================
+--  DONNÉES DE TEST : USERS (20)
+-- =============================
+INSERT INTO user_entity (first_name, last_name, mail, password, admin, active, first_login, avatar_url) VALUES
+                                                                                                            ('Julie', 'Lemoine', 'julie@mail.com', 'pw1', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=julie@mail.com'),
+                                                                                                            ('Paul', 'Renard', 'paul@mail.com', 'pw2', TRUE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=paul@mail.com'),
+                                                                                                            ('Alice', 'Granger', 'alice@mail.com', 'pw3', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=alice@mail.com'),
+                                                                                                            ('Nicolas', 'Marchand', 'nicolas@mail.com', 'pw4', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=nicolas@mail.com'),
+                                                                                                            ('Camille', 'Dubois', 'camille@mail.com', 'pw5', TRUE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=camille@mail.com'),
+                                                                                                            ('Antoine', 'Petit', 'antoine@mail.com', 'pw6', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=antoine@mail.com'),
+                                                                                                            ('Chloé', 'Charpentier', 'chloe@mail.com', 'pw7', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=chloe@mail.com'),
+                                                                                                            ('David', 'Fernandez', 'david@mail.com', 'pw8', TRUE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=david@mail.com'),
+                                                                                                            ('Laura', 'Leroy', 'laura@mail.com', 'pw9', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=laura@mail.com'),
+                                                                                                            ('Maxime', 'Picard', 'maxime@mail.com', 'pw10', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=maxime@mail.com'),
+                                                                                                            ('Lucie', 'Vallet', 'lucie@mail.com', 'pw11', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=lucie@mail.com'),
+                                                                                                            ('Simon', 'Morel', 'simon@mail.com', 'pw12', TRUE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=simon@mail.com'),
+                                                                                                            ('Sabrina', 'Benoit', 'sabrina@mail.com', 'pw13', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=sabrina@mail.com'),
+                                                                                                            ('Tom', 'Riviere', 'tom@mail.com', 'pw14', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=tom@mail.com'),
+                                                                                                            ('Eva', 'Carpentier', 'eva@mail.com', 'pw15', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=eva@mail.com'),
+                                                                                                            ('Olivier', 'Vidal', 'olivier@mail.com', 'pw16', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=olivier@mail.com'),
+                                                                                                            ('Isabelle', 'Robert', 'isabelle@mail.com', 'pw17', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=isabelle@mail.com'),
+                                                                                                            ('Matthieu', 'Lopez', 'matthieu@mail.com', 'pw18', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=matthieu@mail.com'),
+                                                                                                            ('Nina', 'Giraud', 'nina@mail.com', 'pw19', TRUE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=nina@mail.com'),
+                                                                                                            ('Julien', 'Colin', 'julien@mail.com', 'pw20', FALSE, TRUE, TRUE, 'https://i.pravatar.cc/100?u=julien@mail.com');
 
 -- =============================
 --  DONNÉES DE TEST : CANAUX (20)
@@ -107,15 +111,15 @@ INSERT INTO invitation (date_invitation, accepte, vu, canal_id, expediteur_id, d
                                                                                                     ('2025-05-02 11:00:00', FALSE, FALSE, 2, 2, 3),
                                                                                                     ('2025-05-03 09:30:00', TRUE, TRUE, 3, 3, 4),
                                                                                                     ('2025-05-04 13:00:00', FALSE, TRUE, 4, 4, 5),
-                                                                                                    ('2025-05-05 12:00:00', TRUE, TRUE, 5, 5, 6),
+                                                                                                    ('2025-05-05 12:00:00', TRUE, TRUE, 8, 8, 6),
                                                                                                     ('2025-05-06 14:00:00', TRUE, TRUE, 6, 6, 7),
                                                                                                     ('2025-05-07 15:30:00', FALSE, FALSE, 7, 7, 8),
                                                                                                     ('2025-05-08 09:00:00', TRUE, TRUE, 8, 8, 9),
                                                                                                     ('2025-05-09 16:30:00', TRUE, FALSE, 9, 9, 10),
                                                                                                     ('2025-05-10 18:00:00', FALSE, FALSE, 10, 10, 11),
-                                                                                                    ('2025-05-11 10:30:00', TRUE, TRUE, 11, 11, 12),
+                                                                                                    ('2025-05-11 10:30:00', TRUE, TRUE, 11, 17, 12),
                                                                                                     ('2025-05-12 09:15:00', TRUE, TRUE, 12, 12, 13),
-                                                                                                    ('2025-05-13 11:00:00', FALSE, TRUE, 13, 13, 14),
+                                                                                                    ('2025-05-13 11:00:00', FALSE, TRUE, 17, 17, 14),
                                                                                                     ('2025-05-14 10:00:00', TRUE, TRUE, 14, 14, 15),
                                                                                                     ('2025-05-15 14:00:00', TRUE, TRUE, 15, 15, 16),
                                                                                                     ('2025-05-16 13:00:00', FALSE, FALSE, 16, 16, 17),

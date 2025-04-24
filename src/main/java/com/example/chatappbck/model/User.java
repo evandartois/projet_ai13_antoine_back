@@ -21,6 +21,9 @@ public class User {
     private boolean admin;
     private boolean active;
     private boolean firstLogin;
+    private String avatarUrl;
+
+
 
     public User() {}
 
@@ -58,6 +61,10 @@ public class User {
 
     public boolean isFirstLogin() { return firstLogin; }
     public void setFirstLogin(boolean firstLogin) { this.firstLogin = firstLogin; }
+
+    public String getAvatarUrl() {return avatarUrl;}
+    public void setAvatarUrl(String avatarUrl) {this.avatarUrl = avatarUrl;}
+
 
 
     // --- Méthodes simulées pour la gestion utilisateur ---

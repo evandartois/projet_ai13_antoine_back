@@ -1,13 +1,17 @@
 package com.example.chatappbck.rest;
 
-import com.example.chatappbck.model.Canal;
 import com.example.chatappbck.model.User;
 import com.example.chatappbck.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.*;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
@@ -20,7 +24,7 @@ public class UserRestController {
     @PostMapping
     public ResponseEntity<User> ajouterUser(@RequestBody User user) {
         User savedUser = userService.ajouterUser(user);
-        return ResponseEntity.ok(savedUser); // ← ça doit retourner le user enregistré
+        return ResponseEntity.ok(savedUser);
     }
 
     @PatchMapping("/{id}/activer")
@@ -28,8 +32,6 @@ public class UserRestController {
         userService.activerUser(id);
         return ResponseEntity.ok().build();
     }
-
-
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> supprimerUser(@PathVariable Long id) {
@@ -69,12 +71,52 @@ public class UserRestController {
                     user.setMail(updatedUser.getMail());
                     user.setAdmin(updatedUser.isAdmin());
                     user.setActive(updatedUser.isActive());
-                    // ajoute d'autres setters si nécessaire
+                    user.setAvatarUrl(updatedUser.getAvatarUrl());
                     return ResponseEntity.ok(userService.ajouterUser(user));
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PutMapping("/{id}/avatar")
+    public ResponseEntity<String> updateAvatarUrl(@PathVariable Long id, @RequestBody String avatarUrl) {
+        return userService.getUserById(id)
+                .map(user -> {
+                    user.setAvatarUrl(avatarUrl.replace("\"", ""));
+                    userService.ajouterUser(user);
+                    return ResponseEntity.ok("Avatar URL mis à jour.");
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
 
+    @PostMapping("/{id}/upload-avatar")
+    public ResponseEntity<String> uploadAvatar(@PathVariable Long id, @RequestParam("file") MultipartFile file) throws IOException {
+        Optional<User> userOpt = userService.getUserById(id);
+        if (userOpt.isEmpty()) return ResponseEntity.notFound().build();
+
+        String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+        Path uploadDir = Paths.get("uploads");
+        if (!Files.exists(uploadDir)) Files.createDirectories(uploadDir);
+        Files.copy(file.getInputStream(), uploadDir.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
+
+        User user = userOpt.get();
+        user.setAvatarUrl("/uploads/" + fileName);
+        userService.ajouterUser(user);
+
+        return ResponseEntity.ok("Avatar uploadé avec succès");
+    }
+
+    @GetMapping("/{id}/avatar")
+    public ResponseEntity<String> getAvatarUrl(@PathVariable Long id) {
+        return userService.getUserById(id)
+                .map(user -> {
+                    String avatarUrl = user.getAvatarUrl();
+                    if (avatarUrl != null && !avatarUrl.isEmpty()) {
+                        return ResponseEntity.ok(avatarUrl);
+                    } else {
+                        return ResponseEntity.ok("/uploads/default-avatar.png"); // Fichier par défaut
+                    }
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
 
 }
