@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Panneau d'administration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- TailwindCSS + FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<!-- MENU BURGER -->
+<div class="menu-toggle" onclick="toggleMenu()">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+</div>
+
+<!-- MENU LATERAL -->
+<div id="sideMenu" class="side-menu">
+    <button class="close-button" onclick="toggleMenu()"></button>
+    <ul>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/admin-dashboard'">
+                <i class="fas fa-home"></i> Dashboard
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/admin-dashboard/ajouter'">
+                <i class="fas fa-user-plus"></i> Ajouter utilisateur
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/admin-dashboard/desactives'">
+                <i class="fas fa-user-slash"></i> Désactivés utilisateur
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="window.location.href='http://localhost:5173'">
+                <i class="fas fa-comment-dots"></i> Chat
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/logout'">
+                <i class="fas fa-sign-out-alt text-red-300"></i>
+                <span class="text-red-300">Déconnexion</span>
+            </button>
+        </li>
+    </ul>
+
+</div>
+
+<!-- Masque -->
+<div id="menu-mask" class="menu-mask" onclick="toggleMenu()" style="display: none;"></div>
+
+<!-- CONTENU PRINCIPAL -->
+<main class="content">
+
+    <div class="admin-background">
+        <!-- Affichage utilisateur connecté -->
+        <div th:if="${connectedUser != null}" class="absolute top-4 right-6 text-white font-semibold bg-indigo-500 px-6 py-2 rounded shadow flex items-center gap-3">
+            <!-- Image de profil -->
+            <img th:src="${connectedUser.avatarUrl}" alt="Avatar"
+                 class="w-8 h-8 rounded-full border border-white shadow-md" />
+            <!-- Nom complet -->
+            <span th:text="${connectedUser.firstName + ' ' + connectedUser.lastName}">Nom Prénom</span>
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-800 text-center mb-6">Bienvenue dans le panneau d'administration</h1>
+
+        <h2 class="text-2xl font-semibold text-center text-gray-700 mb-4">Gestion des Utilisateurs</h2>
+
+        <div class="flex justify-center mb-6">
+            <form method="get" th:action="@{/admin-dashboard}" class="w-full max-w-3xl">
+                <input type="text" name="search" th:value="${search}" placeholder="Rechercher un utilisateur..."
+                       class="px-4 py-2 rounded-lg border w-full shadow focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </form>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full bg-white rounded-xl shadow-md">
+                <thead class="bg-blue-800 text-white">
+                <tr>
+                    <th class="px-4 py-3">Nom</th>
+                    <th class="px-4 py-3">Prénom</th>
+                    <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Admin</th>
+                    <th class="px-4 py-3">Actif</th>
+                    <th class="px-4 py-3">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${users}" class="border-b text-center hover:bg-blue-50">
+                    <td class="px-4 py-3" th:text="${user.lastName}">Nom</td>
+                    <td class="px-4 py-3" th:text="${user.firstName}">Prénom</td>
+                    <td class="px-4 py-3" th:text="${user.mail}">Email</td>
+                    <td class="px-4 py-3" th:text="${user.admin ? 'Oui' : 'Non'}">Admin</td>
+                    <td class="px-4 py-3" th:text="${user.active ? 'Oui' : 'Non'}">Actif</td>
+                    <td class="px-4 py-3 space-x-2">
+                        <a th:href="@{/admin-dashboard/users/{id}/modifier(id=${user.id})}"
+                           class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
+                            Modifier
+                        </a>
+                        <form  th:action="@{/admin-dashboard/users/{id}/desactiver(id=${user.id})}" method="post" class="inline-block">
+
+                        <button type="submit"
+                                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700"
+                                    th:disabled="${!user.active}">
+                                Désactiver
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="6" class="text-center text-gray-500 py-4">
+                        Aucun utilisateur trouvé.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="flex justify-center mt-6 space-x-2" th:if="${totalPages > 1}">
+            <a th:each="pageNum : ${#numbers.sequence(1, totalPages)}"
+               th:href="@{/admin-dashboard(page=${pageNum}, search=${search})}"
+               th:classappend="${pageNum == currentPage} ? 'bg-indigo-600 text-white' : 'bg-white text-indigo-600 border border-indigo-300 hover:bg-indigo-100'"
+               class="px-3 py-1 rounded-full text-sm font-semibold">
+                <span th:text="${pageNum}">1</span>
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+<script th:src="@{/js/menu.js}"></script>
+</html>

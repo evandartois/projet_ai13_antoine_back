@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Utilisateurs désactivés</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TailwindCSS + FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+
+<body>
+
+<!-- MENU BURGER -->
+<div class="menu-toggle" onclick="toggleMenu()">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+</div>
+
+<!-- MENU LATERAL -->
+<div id="sideMenu" class="side-menu">
+    <button class="close-button" onclick="toggleMenu()"></button>
+    <ul>
+        <li><button class="menu-item-button" onclick="location.href='/admin-dashboard'"><i class="fas fa-home"></i><span>Dashboard</span></button></li>
+        <li><button class="menu-item-button" onclick="location.href='/admin-dashboard/ajouter'"><i class="fas fa-user-plus"></i><span>Ajouter utilisateur</span></button></li>
+        <li><button class="menu-item-button" onclick="location.href='/admin-dashboard/desactives'"><i class="fas fa-user-slash"></i><span>Désactivés utilisateur</span></button></li>
+        <li><button class="menu-item-button" onclick="location.href='/logout'"><i class="fas fa-sign-out-alt"></i><span class="text-red-300">Déconnexion</span></button></li>
+    </ul>
+</div>
+
+<!-- Masque -->
+<div id="menu-mask" class="menu-mask" onclick="toggleMenu()" style="display: none;"></div>
+
+<!-- CONTENU -->
+<main class="content">
+    <div class="admin-background max-w-5xl">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Utilisateurs désactivés</h1>
+        <p class="text-center font-bold text-gray-600 mb-4">
+            Voici la liste des utilisateurs désactivés. Vous pouvez les réactiver si nécessaire.
+        </p>
+
+        <!-- Barre de recherche -->
+        <div class="flex justify-center mb-6">
+            <form method="get" th:action="@{/admin-dashboard/desactives}" class="w-full max-w-md">
+                <input type="text" name="search" th:value="${search}" placeholder="Rechercher un utilisateur..."
+                       class="w-full px-4 py-2 rounded-lg bg-white border shadow focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </form>
+        </div>
+
+        <!-- Tableau -->
+        <div class="overflow-x-auto">
+            <table class="w-full bg-white/70 rounded-xl shadow text-sm text-center">
+                <thead class="bg-indigo-600 text-white">
+                <tr>
+                    <th class="px-4 py-3">Nom complet</th>
+                    <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${users}" class="border-b hover:bg-indigo-50 transition">
+                    <td class="px-4 py-3" th:text="${user.firstName + ' ' + user.lastName}">Nom</td>
+                    <td class="px-4 py-3" th:text="${user.mail}">email</td>
+                    <td class="px-4 py-3">
+                        <form th:action="@{/admin-dashboard/users/{id}/activer(id=${user.id})}" method="post">
+                            <button type="submit"
+                                    class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">
+                                Réactiver
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="3" class="text-center text-gray-500 py-6">
+                        Aucun utilisateur désactivé trouvé.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+<script th:src="@{/js/menu.js}"></script>
+</html>
