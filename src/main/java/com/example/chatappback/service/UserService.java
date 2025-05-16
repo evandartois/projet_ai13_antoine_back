@@ -1,13 +1,14 @@
 package com.example.chatappback.service;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
 import com.example.chatappback.model.User;
 import com.example.chatappback.repository.CanalRepository;
 import com.example.chatappback.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
+
 
 @Service
 public class UserService {
@@ -20,10 +21,26 @@ public class UserService {
 
     // Ajouter un nouvel utilisateur
     public User ajouterUser(User user) {
-        user.setActive(true);
-        user.setFirstLogin(true);
+        // Si c'est une création
+        if (user.getId() == null) {
+            user.setActive(true);
+            user.setFirstLogin(true);
+        }
+
+        // Gestion du mot de passe
+        if (user.getPassword() != null && !user.getPassword().isBlank()) {
+            String bcryptHashString = BCrypt.withDefaults().hashToString(12, user.getPassword().toCharArray());
+            user.setPassword(bcryptHashString);
+        } else if (user.getId() != null) {
+            // En mise à jour, on garde l'ancien mot de passe
+            userRepository.findById(user.getId()).ifPresent(existing -> {
+                user.setPassword(existing.getPassword());
+            });
+        }
+
         return userRepository.save(user);
     }
+
 
     // Supprimer un utilisateur par son ID
     public void supprimerUser(Long id) {
@@ -79,11 +96,19 @@ public class UserService {
         existing.setMail(user.getMail());
         existing.setAdmin(user.isAdmin());
         existing.setActive(user.isActive());
+        existing.setAvatarUrl(user.getAvatarUrl());
 
         userRepository.save(existing);
     }
 
+
     public User authentifier(String mail, String password) {
-        return userRepository.findByMailAndPassword(mail, password).orElse(null);
+        return userRepository.findByMail(mail).orElse(null);
+    }
+
+    public User register(User user) {
+        String hashed = BCrypt.withDefaults().hashToString(12, user.getPassword().toCharArray());
+        user.setPassword(hashed);
+        return userRepository.save(user);
     }
 }

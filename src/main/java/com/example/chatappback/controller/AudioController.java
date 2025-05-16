@@ -1,0 +1,60 @@
+package com.example.chatappback.controller;
+
+import jakarta.annotation.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/audio")
+public class AudioController {
+
+    private static final String UPLOAD_DIR = "uploads/";
+
+    @PostMapping("/upload")
+    public ResponseEntity<String> uploadAudio(@RequestParam("file") MultipartFile file) {
+        try {
+            if (!file.getContentType().equals("audio/mpeg")) {
+                return ResponseEntity.badRequest().body("Le fichier doit être un MP3.");
+            }
+
+            // Crée le dossier s’il n’existe pas
+            File uploadDir = new File(UPLOAD_DIR);
+            if (!uploadDir.exists()) uploadDir.mkdirs();
+
+            String filename = UUID.randomUUID() + ".mp3";
+            Path filepath = Paths.get(UPLOAD_DIR, filename);
+            Files.copy(file.getInputStream(), filepath, StandardCopyOption.REPLACE_EXISTING);
+
+            // Retourne une URL ou un identifiant
+            return ResponseEntity.ok("/api/audio/play/" + filename);
+        } catch (IOException e) {
+            return ResponseEntity.status(500).body("Erreur lors de l'upload.");
+        }
+    }
+
+    @GetMapping("/play/{filename}")
+    public ResponseEntity<Resource> getAudio(@PathVariable String filename) throws IOException {
+        Path file = Paths.get(UPLOAD_DIR, filename);
+        UrlResource resource = new UrlResource(file.toUri());
+
+        if (resource.exists() && resource.isReadable()) {
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType("audio/mpeg"))
+                    .body((Resource) resource);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+}
+

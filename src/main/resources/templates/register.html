@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex justify-center bg-indigo-400 items-center min-h-screen">
+
+<div class="container bg-white/60 backdrop-blur-md mx-auto max-w-3xl p-8 rounded-3xl">
+    <h1 class="bg-blue-300 text-white text-2xl font-bold text-center py-4 rounded-t-3xl">Inscription</h1>
+
+    <form th:action="@{/register}" method="post"
+          enctype="multipart/form-data"
+          class="bg-blue-600 p-6 rounded-b-3xl space-y-4"
+          th:object="${user}">
+
+        <div>
+            <label for="lastname" class="block font-semibold">Nom</label>
+            <input type="text" id="lastname" name="lastname" th:field="*{lastName}" class="w-full p-2 bg-white rounded">
+        </div>
+
+        <div>
+            <label for="firstname" class="block font-semibold">Prénom</label>
+            <input type="text" id="firstname" name="firstname" th:field="*{firstName}" class="w-full p-2 bg-white rounded">
+        </div>
+
+        <div>
+            <label for="email" class="block font-semibold">Email</label>
+            <input type="email" id="email" name="email" th:field="*{mail}" required class="w-full p-2 bg-white rounded">
+        </div>
+
+        <div>
+            <label for="password" class="block font-semibold">Mot de passe</label>
+            <input type="password" id="password" name="password" th:field="*{password}" required class="w-full p-2 bg-white rounded">
+        </div>
+
+        <div>
+            <label for="confirmPassword" class="block font-semibold">Confirmez le mot de passe</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required class="w-full p-2 bg-white rounded">
+        </div>
+
+        <div>
+            <label for="avatar" class="block font-semibold text-white">Image de profil</label>
+            <input type="file" id="avatar" name="avatar" accept="image/*" class="w-full p-2 bg-white rounded">
+        </div>
+
+        <div class="flex items-center space-x-2">
+            <input type="checkbox" id="admin" name="admin" th:field="*{admin}" class="form-checkbox">
+            <label for="admin" class="text-white font-semibold">Administrateur</label>
+        </div>
+
+        <div class="flex justify-center gap-4 mt-6">
+            <button type="submit" class="bg-blue-600 text-white font-bold px-6 py-2 rounded-full shadow hover:bg-blue-700 transition">
+                S'inscrire
+            </button>
+            <a href="/login" class="bg-gray-300 text-black font-bold px-6 py-2 rounded-full shadow hover:bg-gray-400 transition">
+                Retour
+            </a>
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

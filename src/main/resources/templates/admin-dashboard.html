@@ -64,12 +64,15 @@
 
     <div class="admin-background">
         <!-- Affichage utilisateur connecté -->
-        <div th:if="${connectedUser != null}" class="absolute top-4 right-6 text-white font-semibold bg-indigo-500 px-6 py-2 rounded shadow flex items-center gap-3">
+        <div th:if="${connectedUser != null}" class="absolute top-4 right-6 text-black font-semibold bg-white px-6 py-2 rounded shadow flex items-center gap-3">
             <!-- Image de profil -->
             <img th:src="${connectedUser.avatarUrl}" alt="Avatar"
                  class="w-8 h-8 rounded-full border border-white shadow-md" />
             <!-- Nom complet -->
-            <span th:text="${connectedUser.firstName + ' ' + connectedUser.lastName}">Nom Prénom</span>
+            <div class="flex flex-col">
+                <span th:text="${connectedUser.firstName + ' ' + connectedUser.lastName}">Nom Prénom</span>
+                <span th:text="${connectedUser.mail}" class="text-sm text-gray-600 font-normal">Email</span>
+            </div>
         </div>
 
         <h1 class="text-3xl font-bold text-gray-800 text-center mb-6">Bienvenue dans le panneau d'administration</h1>
@@ -87,8 +90,16 @@
             <table class="w-full bg-white rounded-xl shadow-md">
                 <thead class="bg-blue-800 text-white">
                 <tr>
-                    <th class="px-4 py-3">Nom</th>
-                    <th class="px-4 py-3">Prénom</th>
+                    <th class="px-4 py-3">
+                        <a th:href="@{/admin-dashboard(sort='lastName', search=${search})}" class="hover:underline">
+                            Nom
+                        </a>
+                    </th>
+                    <th class="px-4 py-3">
+                        <a th:href="@{/admin-dashboard(sort='firstName', search=${search})}" class="hover:underline">
+                            Prénom
+                        </a>
+                    </th>
                     <th class="px-4 py-3">Email</th>
                     <th class="px-4 py-3">Admin</th>
                     <th class="px-4 py-3">Actif</th>
@@ -107,12 +118,18 @@
                            class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
                             Modifier
                         </a>
-                        <form  th:action="@{/admin-dashboard/users/{id}/desactiver(id=${user.id})}" method="post" class="inline-block">
-
-                        <button type="submit"
-                                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700"
+                        <form th:action="@{/admin-dashboard/users/{id}/desactiver(id=${user.id})}" method="post" class="inline-block">
+                            <button type="submit"
+                                    class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600"
                                     th:disabled="${!user.active}">
                                 Désactiver
+                            </button>
+                        </form>
+                        <form th:action="@{/admin-dashboard/users/{id}/supprimer(id=${user.id})}" method="post" class="inline-block"
+                              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');">
+                            <button type="submit"
+                                    class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">
+                                Supprimer
                             </button>
                         </form>
                     </td>

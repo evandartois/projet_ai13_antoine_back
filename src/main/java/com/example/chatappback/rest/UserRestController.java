@@ -4,6 +4,7 @@ import com.example.chatappback.model.User;
 import com.example.chatappback.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -14,6 +15,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @CrossOrigin(origins = "http://localhost:5173")
+
 @RestController
 @RequestMapping("/api/users")
 public class UserRestController {
@@ -64,21 +66,6 @@ public class UserRestController {
         return ResponseEntity.ok(userService.getUtilisateursDesactives());
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User updatedUser) {
-        return userService.getUserById(id)
-                .map(user -> {
-                    user.setLastName(updatedUser.getLastName());
-                    user.setFirstName(updatedUser.getFirstName());
-                    user.setMail(updatedUser.getMail());
-                    user.setAdmin(updatedUser.isAdmin());
-                    user.setActive(updatedUser.isActive());
-                    user.setAvatarUrl(updatedUser.getAvatarUrl());
-                    return ResponseEntity.ok(userService.ajouterUser(user));
-                })
-                .orElse(ResponseEntity.notFound().build());
-    }
-
     @PutMapping("/{id}/avatar")
     public ResponseEntity<String> updateAvatarUrl(@PathVariable Long id, @RequestBody String avatarUrl) {
         return userService.getUserById(id)
@@ -120,5 +107,8 @@ public class UserRestController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
+
+
+
 
 }

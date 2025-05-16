@@ -1,8 +1,10 @@
 package com.example.chatappback.model;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
 import com.example.chatappback.repository.UserRepository;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
+import org.springframework.aot.generate.ValueCodeGenerator;
 
 
 import java.util.ArrayList;

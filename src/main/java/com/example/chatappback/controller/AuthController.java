@@ -1,10 +1,12 @@
 package com.example.chatappback.controller;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
 import com.example.chatappback.model.User;
 import com.example.chatappback.repository.UserRepository;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -28,17 +30,20 @@ public class AuthController {
         return "redirect:/login";
     }
 
-
-
     @PostMapping("/login")
     public String login(@RequestParam String mail,
                         @RequestParam String password,
                         HttpSession session,
                         RedirectAttributes redirectAttributes) {
 
-        Optional<User> userOpt = userRepository.findByMailAndPassword(mail, password);
+        Optional<User> userOpt = userRepository.findByMail(mail);
 
-        if (userOpt.isPresent() && userOpt.get().isActive()) {
+        System.out.println(password);
+
+        BCrypt.Result result = BCrypt.verifyer().verify(password.toCharArray(), userOpt.get().getPassword());
+        System.out.println(result.verified);
+
+        if (result.verified) {
             User user = userOpt.get();
             session.setAttribute("user", user);
 
@@ -59,4 +64,5 @@ public class AuthController {
         session.invalidate();
         return "redirect:/login";
     }
+
 }
