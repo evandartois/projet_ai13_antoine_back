@@ -23,6 +23,7 @@ public class ChatAudioController {
 
     private static final String AUDIO_DIR = "uploads/audio/";
 
+    // Endpoint pour uploader un fichier audio
     @PostMapping("/{canalId}/upload-audio")
     public ResponseEntity<Map<String, String>> uploadAudio(@PathVariable Long canalId,
                                                            @RequestParam("file") MultipartFile file) {
@@ -48,6 +49,7 @@ public class ChatAudioController {
         }
     }
 
+    // Endpoint pour lire le fichier audio
     @GetMapping("/audio/{filename:.+}")
     public ResponseEntity<UrlResource> getAudio(@PathVariable String filename) throws MalformedURLException {
         Path file = Paths.get(AUDIO_DIR, filename);

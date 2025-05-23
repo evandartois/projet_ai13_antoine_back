@@ -43,6 +43,7 @@ public class AudioController {
         }
     }
 
+    // Endpoint pour lire le fichier audio
     @GetMapping("/play/{filename}")
     public ResponseEntity<Resource> getAudio(@PathVariable String filename) throws IOException {
         Path file = Paths.get(UPLOAD_DIR, filename);

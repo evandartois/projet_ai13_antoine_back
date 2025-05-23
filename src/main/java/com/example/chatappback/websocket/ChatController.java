@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("api/websocket")
 public class ChatController {
 
+    // SimpMessagingTemplate est utilisé pour envoyer des messages à un topic
     private final SimpMessagingTemplate messagingTemplate;
 
     public ChatController(SimpMessagingTemplate messagingTemplate) {

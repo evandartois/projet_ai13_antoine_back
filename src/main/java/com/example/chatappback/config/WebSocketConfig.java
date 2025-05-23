@@ -15,10 +15,12 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         config.setApplicationDestinationPrefixes("/app"); // pour les messages envoyés
     }
 
+
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws") // Le point d’entrée SockJS
                 .setAllowedOriginPatterns("*")
                 .withSockJS();
     }
+
 }
