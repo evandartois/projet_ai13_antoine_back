@@ -27,3 +27,4 @@ public class ChatController {
         messagingTemplate.convertAndSend(destination, chatMessage);
     }
 }
+

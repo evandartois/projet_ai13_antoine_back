@@ -17,6 +17,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/audio")
+@CrossOrigin(origins = "http://172.20.10.4")
 public class AudioController {
 
     private static final String UPLOAD_DIR = "uploads/";
@@ -58,4 +59,5 @@ public class AudioController {
         }
     }
 }
+
 

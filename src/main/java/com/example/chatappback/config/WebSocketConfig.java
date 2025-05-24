@@ -15,12 +15,19 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         config.setApplicationDestinationPrefixes("/app"); // pour les messages envoyés
     }
 
-
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws") // Le point d’entrée SockJS
-                .setAllowedOriginPatterns("*")
+                .setAllowedOriginPatterns("*") // Autoriser toutes les origines
                 .withSockJS();
     }
+
+    @Override
+    public void configureWebSocketTransport(WebSocketTransportRegistration registration) {
+        registration.setMessageSizeLimit(200 * 1024); // 200 KB
+        registration.setSendBufferSizeLimit(512 * 1024);
+        registration.setSendTimeLimit(20000);
+    }
+
 
 }

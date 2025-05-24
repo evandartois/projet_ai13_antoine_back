@@ -50,6 +50,7 @@ public class CanalService {
         Optional<User> userOpt = userRepository.findById(userId);
         if (userOpt.isEmpty()) return Collections.emptyList();
 
+        // Récupérer les invitations de l'utilisateur par son id
         List<Invitation> invitations = invitationRepository.findByDestinataire(userOpt.get());
         return invitations.stream()
                 .map(Invitation::getCanal)

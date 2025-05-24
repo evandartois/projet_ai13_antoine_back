@@ -50,7 +50,7 @@ public class AuthController {
                 return "redirect:/admin-dashboard";
             } else {
                 // Redirection vers frontend React
-                return "redirect:http://localhost:5173/user-dashboard";
+                return "redirect:http://172.20.10.4:5173/user-dashboard";
             }
         } else {
             redirectAttributes.addFlashAttribute("error", "Identifiants incorrects ou compte désactivé.");

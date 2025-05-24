@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 @RestController
 @RequestMapping("/api/invitations")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "http://172.20.10.4:5173")
 public class InvitationRestController {
 
     @Autowired private InvitationService invitationService;

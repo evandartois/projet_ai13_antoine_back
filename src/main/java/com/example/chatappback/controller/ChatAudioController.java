@@ -19,6 +19,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/chat")
+@CrossOrigin(origins = "http://172.20.10.4")
 public class ChatAudioController {
 
     private static final String AUDIO_DIR = "uploads/audio/";
@@ -63,3 +64,4 @@ public class ChatAudioController {
                 .body(resource);
     }
 }
+
