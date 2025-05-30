@@ -1,0 +1,33 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffd2ae7e4b3, pid=20484, tid=23884
+#
+# JRE version: OpenJDK Runtime Environment Temurin-21.0.7+6 (21.0.7+6) (build 21.0.7+6-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-21.0.7+6 (21.0.7+6-LTS, mixed mode, emulated-client, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# Problematic frame:
+# V  [jvm.dll+0x3de4b3]
+#
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:TieredStopAtLevel=1 -Dspring.output.ansi.enabled=always -Dcom.sun.management.jmxremote -Dspring.jmx.enabled=true -Dspring.liveBeansView.mbeanDomain -Dspring.application.admin.enabled=true -Dmanagement.endpoints.jmx.exposure.include=* -javaagent:C:\Program Files (x86)\JetBrains\IntelliJ IDEA 2025.1.1.1\lib\idea_rt.jar=55627 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 com.example.chatappback.ChatAppBackApplication
+
+Host: Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz, 8 cores, 7G,  Windows 11 , 64 bit Build 22621 (10.0.22621.5305)
+Time: Fri May 30 23:34:23 2025 Paris, Madrid (heure duild 22621 (10.0.22621.5305) elapsed time: 1463.249405 seconds (0d 0h 24m 23s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000014f67b3f520):  JavaThread "http-nio-172.20.10.4-8082-exec-6" daemon [_thread_in_vm, id=23884, stack(0x0000001c0f700000,0x0000001c0f800000) (1024K)]
+
+Stack: [0x0000001c0f700000,0x0000001c0f800000],  sp=0x0000001c0f7f86c0,  free space=993k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x3de4b3]
+V  [jvm.dll+0x6ce032]
+V  [jvm.dll+0x3de27e]
+V  [jvm.dll+0x45170b]

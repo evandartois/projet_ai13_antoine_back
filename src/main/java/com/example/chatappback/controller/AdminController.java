@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -95,6 +96,7 @@ public class AdminController {
             @RequestParam(value = "sort", required = false, defaultValue = "lastName") String sort,
             @RequestParam(value = "page", defaultValue = "1") int page,
             @SessionAttribute("user") User connectedUser,
+            @RequestParam(value = "order", required = false, defaultValue = "asc") String order,
             Model model
     ) {
         int usersPerPage = 5;
@@ -108,31 +110,42 @@ public class AdminController {
                         || u.getMail().toLowerCase().contains(search.toLowerCase()))
                 .toList();
 
-        // Tri selon le paramètre `sort`
-        filteredUsers = switch (sort) {
-            case "firstName" -> filteredUsers.stream()
-                    .sorted((a, b) -> a.getFirstName().compareToIgnoreCase(b.getFirstName()))
-                    .toList();
-            default -> filteredUsers.stream()
-                    .sorted((a, b) -> a.getLastName().compareToIgnoreCase(b.getLastName()))
-                    .toList();
+        //  Tri strict sur un seul champ
+        Comparator<User> comparator = switch (sort) {
+            case "firstName" -> Comparator.comparing(User::getFirstName, String.CASE_INSENSITIVE_ORDER);
+            case "lastName" -> Comparator.comparing(User::getLastName, String.CASE_INSENSITIVE_ORDER)
+                    .thenComparing(User::getFirstName, String.CASE_INSENSITIVE_ORDER);
+            default -> null;
         };
 
-        // Pagination
+        if (comparator != null) {
+            if ("desc".equalsIgnoreCase(order)) {
+                comparator = comparator.reversed();
+            }
+            filteredUsers = filteredUsers.stream().sorted(comparator).toList();
+        }
+
+
+
+
+        //  Pagination
         int totalPages = (int) Math.ceil((double) filteredUsers.size() / usersPerPage);
         int start = (page - 1) * usersPerPage;
         int end = Math.min(start + usersPerPage, filteredUsers.size());
         List<User> paginatedUsers = filteredUsers.subList(start, end);
 
+        //  Données à injecter dans la vue
         model.addAttribute("users", paginatedUsers);
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", totalPages);
         model.addAttribute("search", search);
         model.addAttribute("sort", sort);
+        model.addAttribute("order", order);
         model.addAttribute("connectedUser", connectedUser);
 
         return "admin-dashboard";
     }
+
 
     @PostMapping("/users/{id}/desactiver")
     public String desactiverUser(@PathVariable Long id, Model model) {

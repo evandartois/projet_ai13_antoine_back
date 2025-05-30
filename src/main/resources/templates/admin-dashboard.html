@@ -81,7 +81,7 @@
 
         <div class="flex justify-center mb-6">
             <form method="get" th:action="@{/admin-dashboard}" class="w-full max-w-3xl">
-                <input type="text" id="searchInput" name="search" th:value="${search}" placeholder="Rechercher un utilisateur..."
+                <input type="text" name="search" th:value="${search}" placeholder="Rechercher un utilisateur..."
                        class="px-4 py-2 rounded-lg border w-full shadow focus:outline-none focus:ring-2 focus:ring-indigo-400" />
             </form>
         </div>
@@ -91,15 +91,18 @@
                 <thead class="bg-blue-800 text-white">
                 <tr>
                     <th class="px-4 py-3">
-                        <a th:href="@{/admin-dashboard(sort='lastName', search=${search})}" class="hover:underline">
+                        <a th:href="@{/admin-dashboard(sort='lastName', order=${sort == 'lastName' and order == 'asc' ? 'desc' : 'asc'}, search=${search})}" class="hover:underline">
                             Nom
+                            <span th:if="${sort == 'lastName'}" th:text="${order == 'asc' ? '↑' : '↓'}"></span>
                         </a>
                     </th>
                     <th class="px-4 py-3">
-                        <a th:href="@{/admin-dashboard(sort='firstName', search=${search})}" class="hover:underline">
+                        <a th:href="@{/admin-dashboard(sort='firstName', order=${sort == 'firstName' and order == 'asc' ? 'desc' : 'asc'}, search=${search})}" class="hover:underline">
                             Prénom
+                            <span th:if="${sort == 'firstName'}" th:text="${order == 'asc' ? '↑' : '↓'}"></span>
                         </a>
                     </th>
+
                     <th class="px-4 py-3">Email</th>
                     <th class="px-4 py-3">Admin</th>
                     <th class="px-4 py-3">Actif</th>
@@ -145,11 +148,12 @@
 
         <div class="flex justify-center mt-6 space-x-2" th:if="${totalPages > 1}">
             <a th:each="pageNum : ${#numbers.sequence(1, totalPages)}"
-               th:href="@{/admin-dashboard(page=${pageNum}, search=${search})}"
+               th:href="@{/admin-dashboard(page=${pageNum}, search=${search}, sort=${sort}, order=${order})}"
                th:classappend="${pageNum == currentPage} ? 'bg-indigo-600 text-white' : 'bg-white text-indigo-600 border border-indigo-300 hover:bg-indigo-100'"
                class="px-3 py-1 rounded-full text-sm font-semibold">
                 <span th:text="${pageNum}">1</span>
             </a>
+
         </div>
     </div>
 </main>

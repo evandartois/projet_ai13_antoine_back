@@ -37,6 +37,11 @@ public class AuthController {
 
         Optional<User> userOpt = userRepository.findByMail(mail);
 
+        if (userOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute("error", "Identifiants incorrects ou compte désactivé.");
+            return "redirect:/login";
+        }
+
         System.out.println(password);
 
         BCrypt.Result result = BCrypt.verifyer().verify(password.toCharArray(), userOpt.get().getPassword());
