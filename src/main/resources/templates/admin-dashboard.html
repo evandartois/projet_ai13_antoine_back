@@ -38,7 +38,7 @@
         </li>
         <li>
             <button class="menu-item-button" onclick="location.href='/admin-dashboard/desactives'">
-                <i class="fas fa-user-slash"></i> Désactivés utilisateur
+                <i class="fas fa-user-slash"></i> Utilisateurs désactivés
             </button>
         </li>
         <li>
@@ -81,7 +81,7 @@
 
         <div class="flex justify-center mb-6">
             <form method="get" th:action="@{/admin-dashboard}" class="w-full max-w-3xl">
-                <input type="text" name="search" th:value="${search}" placeholder="Rechercher un utilisateur..."
+                <input type="text" id="searchInput" name="search" th:value="${search}" placeholder="Rechercher un utilisateur..."
                        class="px-4 py-2 rounded-lg border w-full shadow focus:outline-none focus:ring-2 focus:ring-indigo-400" />
             </form>
         </div>

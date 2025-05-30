@@ -108,6 +108,10 @@ public class UserService {
 
     public User register(User user) {
         String hashed = BCrypt.withDefaults().hashToString(12, user.getPassword().toCharArray());
+        if (mailExists(user.getMail())) {
+            throw new RuntimeException("L'adresse e-mail est déjà utilisée.");
+        }
+
         user.setPassword(hashed);
         return userRepository.save(user);
     }

@@ -26,7 +26,7 @@
     <ul>
         <li><button class="menu-item-button" onclick="location.href='/admin-dashboard'"><i class="fas fa-home"></i><span>Dashboard</span></button></li>
         <li><button class="menu-item-button" onclick="location.href='/admin-dashboard/ajouter'"><i class="fas fa-user-plus"></i><span>Ajouter utilisateur</span></button></li>
-        <li><button class="menu-item-button" onclick="location.href='/admin-dashboard/desactives'"><i class="fas fa-user-slash"></i><span>Désactivés utilisateur</span></button></li>
+        <li><button class="menu-item-button" onclick="location.href='/admin-dashboard/desactives'"><i class="fas fa-user-slash"></i><span>Utilisateurs désactivés </span></button></li>
         <button class="menu-item-button" onclick="window.location.href='http://172.20.10.4:5173'">
             <i class="fas fa-comment-dots"></i> Chat
         </button>
@@ -41,7 +41,9 @@
 <main class="content">
     <div class="admin-background max-w-4xl">
         <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Créer un nouvel utilisateur</h1>
-
+        <div th:if="${error}" class="bg-red-100 text-red-800 p-4 rounded mb-4">
+            <p th:text="${error}"></p>
+        </div>
         <form th:action="@{/admin-dashboard/ajouter}" th:object="${user}" method="post" enctype="multipart/form-data" class="space-y-6">
 
             <!-- Champ Avatar -->

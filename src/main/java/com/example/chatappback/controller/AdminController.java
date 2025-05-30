@@ -164,7 +164,13 @@ public class AdminController {
     @PostMapping("/ajouter")
     public String ajouterUser(
             @ModelAttribute("user") User user,
-            @RequestParam(value = "avatar", required = false) MultipartFile avatar) {
+            @RequestParam(value = "avatar", required = false) MultipartFile avatar,
+            Model model){
+        // Vérification si l'email existe déjà
+               if(checkMailExists(user.getMail())){
+            model.addAttribute("error", "Un utilisateur avec cet email existe déjà");
+            return "ajouter-user";
+        }
 
         if (avatar != null && !avatar.isEmpty()) {
             try {
@@ -223,6 +229,13 @@ public class AdminController {
     public String supprimerUser(@PathVariable Long id) {
         userService.supprimerUser(id);
         return "redirect:/admin-dashboard";
+    }
+
+    // Tester si user existe déjà
+    @GetMapping("/check-mail")
+    @ResponseBody
+    public boolean checkMailExists(@RequestParam("mail") String mail) {
+        return userService.mailExists(mail);
     }
 
 
