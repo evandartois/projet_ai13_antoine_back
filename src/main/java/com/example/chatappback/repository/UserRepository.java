@@ -21,6 +21,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findByActiveFalse();
 
     Optional<User> findByMailAndPassword(String mail, String password);
+
+    boolean existsUserByMail(String mail);
 }
 
 

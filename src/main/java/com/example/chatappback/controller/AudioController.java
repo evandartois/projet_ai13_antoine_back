@@ -6,7 +6,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,6 +21,12 @@ public class AudioController {
 
     private static final String UPLOAD_DIR = "uploads/";
 
+    /*
+        Ce contrôleur gère l'upload et la lecture de fichiers audio MP3.
+        Il permet aux utilisateurs d'uploader des fichiers audio et
+        de les lire via une URL envoyé grâce à la websocket.
+        Les fichiers sont stockés dans un dossier spécifique sur le serveur.
+     */
     @PostMapping("/upload")
     public ResponseEntity<String> uploadAudio(@RequestParam("file") MultipartFile file) {
         try {
@@ -43,8 +48,12 @@ public class AudioController {
             return ResponseEntity.status(500).body("Erreur lors de l'upload.");
         }
     }
-
-    // Endpoint pour lire le fichier audio
+    /*
+        Cette méthode permet de lire un fichier audio MP3.
+        Elle prend en paramètre le nom du fichier et retourne le contenu du fichier
+        avec le type MIME approprié.
+        Si le fichier n'existe pas ou n'est pas lisible, elle retourne une erreur 404.
+     */
     @GetMapping("/play/{filename}")
     public ResponseEntity<Resource> getAudio(@PathVariable String filename) throws IOException {
         Path file = Paths.get(UPLOAD_DIR, filename);

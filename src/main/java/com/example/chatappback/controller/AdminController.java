@@ -39,51 +39,53 @@ public class AdminController {
     }
 
     @PostMapping("/users/{id}/modifier")
-    public String updateUserForm(
+    public String modifierUtilisateur(
             @PathVariable Long id,
-            @RequestParam("confirmPassword") String confirmPassword,
-            Model model,
+            @RequestParam(value = "confirmPassword", required = false) String confirmPassword,
             @ModelAttribute("user") User updatedUser,
-            @RequestParam(value = "avatar", required = false) MultipartFile avatar) {
-
-        updatedUser.setId(id); // important si l'ID n'est pas transmis depuis le formulaire
+            @RequestParam(value = "avatar", required = false) MultipartFile avatar,
+            Model model
+    ) {
         Optional<User> existingOpt = userService.getUserById(id);
         if (existingOpt.isEmpty()) {
             return "redirect:/admin-dashboard";
         }
 
         User existing = existingOpt.get();
+
+        // MAJ des champs généraux
         existing.setFirstName(updatedUser.getFirstName());
         existing.setLastName(updatedUser.getLastName());
         existing.setMail(updatedUser.getMail());
         existing.setAdmin(updatedUser.isAdmin());
         existing.setActive(updatedUser.isActive());
 
-        if (!updatedUser.getPassword().equals(confirmPassword)) {
-            model.addAttribute("error", "Les mots de passe ne correspondent pas");
-            return "register";
+        // Modification du mot de passe uniquement si fourni
+        if (updatedUser.getPassword() != null && !updatedUser.getPassword().isBlank()) {
+            if (confirmPassword == null || !updatedUser.getPassword().equals(confirmPassword)) {
+                model.addAttribute("user", existing);
+                model.addAttribute("error", "Les mots de passe ne correspondent pas.");
+                return "modifier-user";
+            }
+            existing.setPassword(updatedUser.getPassword());
         }
 
-        //  Upload de fichier depuis disque
+
+        // Gestion de l’avatar
         if (avatar != null && !avatar.isEmpty()) {
             try {
                 String fileName = UUID.randomUUID() + "_" + avatar.getOriginalFilename();
                 Path uploadDir = Paths.get("uploads");
-                if (!Files.exists(uploadDir)) {
-                    Files.createDirectories(uploadDir);
-                    Files.copy(avatar.getInputStream(), uploadDir.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
-                } else {
-                    Files.copy(avatar.getInputStream(), uploadDir.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
-                }
+                if (!Files.exists(uploadDir)) Files.createDirectories(uploadDir);
+
+                Files.copy(avatar.getInputStream(), uploadDir.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
                 existing.setAvatarUrl("/uploads/" + fileName);
             } catch (IOException e) {
                 return "redirect:/admin-dashboard?error=upload_failed";
             }
-        } else {
-            // Si pas de fichier, on garde l'URL actuelle
-            existing.setAvatarUrl(existing.getAvatarUrl());
         }
-        userService.ajouterUser(existing);
+
+        userService.ajouterUser(existing); // MAJ utilisateur
         return "redirect:/admin-dashboard";
     }
 
@@ -98,7 +100,7 @@ public class AdminController {
         int usersPerPage = 5;
         List<User> allUsers = userService.getAllUsers();
 
-        // 🔍 Filtrage
+        // Filtrage
         List<User> filteredUsers = allUsers.stream()
                 .filter(u -> search == null || search.isBlank()
                         || u.getFirstName().toLowerCase().contains(search.toLowerCase())
@@ -106,7 +108,7 @@ public class AdminController {
                         || u.getMail().toLowerCase().contains(search.toLowerCase()))
                 .toList();
 
-        // ↕ Tri selon le paramètre `sort`
+        // Tri selon le paramètre `sort`
         filteredUsers = switch (sort) {
             case "firstName" -> filteredUsers.stream()
                     .sorted((a, b) -> a.getFirstName().compareToIgnoreCase(b.getFirstName()))

@@ -111,4 +111,8 @@ public class UserService {
         user.setPassword(hashed);
         return userRepository.save(user);
     }
+
+    public boolean mailExists(String mail) {
+        return userRepository.existsUserByMail(mail);
+    }
 }

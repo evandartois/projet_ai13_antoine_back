@@ -31,7 +31,13 @@ public class RegisterController {
                                @RequestParam("confirmPassword") String confirmPassword,
                                @RequestParam("avatar") MultipartFile avatar,
                                Model model) {
+        // checker si user exite deja par son mail
+        if(checkMailExists(user.getMail())){
+            model.addAttribute("error", "Un utilisateur avec cet email existe déjà");
+            return "register";
+        }
 
+        // Vérification des mots de passe
         if (!user.getPassword().equals(confirmPassword)) {
             model.addAttribute("error", "Les mots de passe ne correspondent pas");
             return "register";
@@ -61,5 +67,12 @@ public class RegisterController {
 
         userService.register(user);
         return "redirect:/login";
+    }
+
+    // Tester si user existe déjà
+    @GetMapping("/check-mail")
+    @ResponseBody
+    public boolean checkMailExists(@RequestParam("mail") String mail) {
+        return userService.mailExists(mail);
     }
 }
