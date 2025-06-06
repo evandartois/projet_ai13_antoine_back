@@ -37,7 +37,7 @@ public class AuthController {
 
         Optional<User> userOpt = userRepository.findByMail(mail);
 
-        if (userOpt.isEmpty()) {
+        if (userOpt.isEmpty() || !userOpt.get().isActive()) {
             redirectAttributes.addFlashAttribute("error", "Identifiants incorrects ou compte désactivé.");
             return "redirect:/login";
         }

@@ -106,6 +106,13 @@
 			<version>3.25.3</version>
 			<scope>test</scope>
 		</dependency>
+
+		<!-- SimpleMailMessage -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+			<version>3.4.4</version>
+		</dependency>
 	</dependencies>
 
 	<build>

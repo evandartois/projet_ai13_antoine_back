@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Envoyer un Email</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- TailwindCSS + FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-start py-10">
+<h1 class="text-3xl font-bold mb-6">Envoyer un Email</h1>
+
+<!-- MENU BURGER -->
+<div class="menu-toggle" onclick="toggleMenu()">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+</div>
+
+<!-- MENU LATERAL -->
+<div id="sideMenu" class="side-menu">
+    <button class="close-button" onclick="toggleMenu()"></button>
+    <ul>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/admin-dashboard'">
+                <i class="fas fa-home"></i> Dashboard
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/admin-dashboard/ajouter'">
+                <i class="fas fa-user-plus"></i> Ajouter utilisateur
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/admin-dashboard/desactives'">
+                <i class="fas fa-user-slash"></i> Utilisateurs désactivés
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="window.location.href='http://172.20.10.4:5173'">
+                <i class="fas fa-comment-dots"></i> Interface User
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/admin-dashboard/send-email'">
+                <i class="fas fa-envelope"></i> Envoyer un Email
+            </button>
+        </li>
+        <li>
+            <button class="menu-item-button" onclick="location.href='/logout'">
+                <i class="fas fa-sign-out-alt text-red-300"></i>
+                <span class="text-red-300">Déconnexion</span>
+            </button>
+        </li>
+    </ul>
+</div>
+
+<!-- Masque -->
+<div id="menu-mask" class="menu-mask" onclick="toggleMenu()" style="display: none;"></div>
+
+
+<!-- FORMULAIRE -->
+<form id="emailForm" class="w-full max-w-5xl bg-white shadow-lg rounded-xl px-10 py-8">
+    <div class="mb-6">
+        <label for="to" class="block text-gray-700 font-medium mb-2">À</label>
+        <input type="email" id="to" class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-400" required>
+    </div>
+
+    <div class="mb-6">
+        <label for="subject" class="block text-gray-700 font-medium mb-2">Objet</label>
+        <input type="text" id="subject" class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-400" required>
+    </div>
+
+    <div class="mb-6">
+        <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+        <textarea id="message" rows="15" class="w-full border border-gray-300 rounded px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-y" required></textarea>
+    </div>
+
+    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded shadow w-full sm:w-40">
+        Envoyer
+    </button>
+
+    <p id="response" class="text-center mt-6 text-green-600 font-semibold"></p>
+</form>
+
+<script th:src="@{/js/menu.js}"></script>
+
+</body>
+</html>

@@ -31,7 +31,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                 .setAllowedOriginPatterns("*") // Autoriser toutes les origines (adresses IP)
                 .withSockJS();
     }
-
     /* * Configuration des paramètres de transport WebSocket
      * - Définit la taille maximale des messages, la taille du tampon d'envoi et le délai d'envoi
      */
