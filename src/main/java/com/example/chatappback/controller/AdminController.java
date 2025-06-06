@@ -32,7 +32,7 @@ public class AdminController {
     ) {
         User user = userService.authentifier(mail, password);
         if (user != null) {
-            return user.isAdmin() ? "redirect:/admin-/" : "redirect:/user-dashboard";
+            return user.isAdmin() ? "redirect:/admin-dashboard/" : "redirect:/user-dashboard";
         } else {
             model.addAttribute("error", "Identifiants invalides");
             return "login";

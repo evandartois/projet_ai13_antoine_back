@@ -112,6 +112,7 @@ public class UserService {
             throw new RuntimeException("L'adresse e-mail est déjà utilisée.");
         }
 
+        user.setActive(true);
         user.setPassword(hashed);
         return userRepository.save(user);
     }
