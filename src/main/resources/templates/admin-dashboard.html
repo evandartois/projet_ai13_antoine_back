@@ -53,7 +53,7 @@
         </li>
         <li>
             <button class="menu-item-button" onclick="location.href='/logout'">
-                <i class="fas fa-sign-out-alt text-red-300"></i>
+                <i class="fas fa-sign-out-alt text-red-300 bg-white/90 backdrop-blur-md px-6 py-2 rounded-xl shadow"></i>
                 <span class="text-red-300">Déconnexion</span>
             </button>
         </li>
@@ -69,7 +69,7 @@
 
     <div class="admin-background">
         <!-- Affichage utilisateur connecté -->
-        <div th:if="${connectedUser != null}" class="absolute top-4 right-6 text-black font-semibold bg-white px-6 py-2 rounded shadow flex items-center gap-3">
+        <div th:if="${connectedUser != null}" class="absolute top-4 right-6 bg-blue-100 text-black font-semibold bg-white px-6 py-2 rounded shadow flex items-center gap-3">
             <!-- Image de profil -->
             <img th:src="${connectedUser.avatarUrl}" alt="Avatar"
                  class="w-8 h-8 rounded-full border border-white shadow-md" />

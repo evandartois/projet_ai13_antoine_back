@@ -29,7 +29,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             if (sessionsConnectees.add(session.getId())) {
                 ChatMessage confirmation = new ChatMessage();
                 confirmation.setSender(username);
-                confirmation.setContent(username +" a rejoint le salon .");
+                //confirmation.setContent(username +" a rejoint le salon .");
                 confirmation.setCanalId(canalId);
                 confirmation.setTimestamp(Instant.now().toString());
                 confirmation.setType("JOIN");

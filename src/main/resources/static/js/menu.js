@@ -7,7 +7,7 @@ function toggleMenu() {
     menuMask.style.display = sideMenu.classList.contains('active') ? 'block' : 'none';
     bars.forEach(bar => bar.classList.toggle('open'));
 }
-
+// rendre le menu responsive
 document.addEventListener('click', function (event) {
     const sideMenu = document.getElementById('sideMenu');
     const menuMask = document.getElementById('menu-mask');
@@ -29,6 +29,7 @@ if (user.firstName && user.lastName) {
     }
 }
 
+// Ici nous recherchons l'élément de la barre de recherche
 document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById("searchInput");
     const tableBody = document.querySelector("tbody");
