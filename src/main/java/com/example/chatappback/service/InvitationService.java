@@ -140,8 +140,9 @@ public class InvitationService {
      * @param user L'utilisateur pour lequel on récupère les invitations non acceptées
      * @return La liste des invitations non acceptées
      */
+
     public List<Invitation> getInvitationsNonAcceptees(User user) {
-        return invitationRepository.findByDestinataireAndAccepteFalse(user);
+        return invitationRepository.findByDestinataireAndAccepteFalseAndVuFalse(user);
     }
     /**
      * Récupère les invitations envoyées par un utilisateur.
@@ -165,6 +166,7 @@ public class InvitationService {
                 .map(Invitation::getDestinataire)
                 .collect(Collectors.toList());
     }
+
 
 
 }

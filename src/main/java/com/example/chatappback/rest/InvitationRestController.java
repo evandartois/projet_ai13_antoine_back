@@ -84,10 +84,11 @@ public class InvitationRestController {
     }
 
     @PatchMapping("/{id}/refuser")
-    public ResponseEntity<Invitation> refuser(@PathVariable Long id) {
-        Invitation invitation = invitationService.refuserInvitation(id);
-        return ResponseEntity.ok(invitation);
+    public ResponseEntity<?> refuserInvitation(@PathVariable Long id) {
+        invitationService.refuserInvitation(id);
+        return ResponseEntity.ok().build();
     }
+
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> supprimer(@PathVariable Long id) {

@@ -74,4 +74,27 @@ public class CanalRestController {
         return ResponseEntity.ok(canalOpt.get().getProgrammateur());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Canal> updateCanal(@PathVariable Long id,
+                                             @RequestParam Long adminId,
+                                             @RequestBody Canal canalDetails) {
+        User programmateur = userService.getUserById(adminId).orElseThrow();
+        Optional<Canal> canalOpt = canalService.getCanalById(id);
+        if (canalOpt.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Canal existingCanal = canalOpt.get();
+        existingCanal.setTitre(canalDetails.getTitre());
+        existingCanal.setDescription(canalDetails.getDescription());
+        existingCanal.setDateCreation(canalDetails.getDateCreation());
+        existingCanal.setHoraire(canalDetails.getHoraire());
+        existingCanal.setDuree(canalDetails.getDuree());
+        existingCanal.setProgrammateur(programmateur);
+
+        Canal updated = canalService.createCanal(existingCanal); // save() = update ici
+        return ResponseEntity.ok(updated);
+    }
+
+
 }
