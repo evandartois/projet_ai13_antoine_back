@@ -11,6 +11,10 @@ public class UploadCleanupService {
 
     private static final String AUDIO_DIR_PATH = "uploads/audio";
 
+    /**
+     * Nettoie le dossier des fichiers audio à la fermeture de l'application.
+     * Supprime tous les fichiers dans le répertoire spécifié.
+     */
     @PreDestroy
     public void cleanupUploads() {
         File audioDir = new File(AUDIO_DIR_PATH);

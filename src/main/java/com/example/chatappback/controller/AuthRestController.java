@@ -14,6 +14,13 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin(origins = "http://172.20.10.4")
 public class AuthRestController {
 
+
+    /**
+     * Récupérer l'utilisateur connecté
+     *
+     * @param session La session HTTP pour récupérer l'utilisateur connecté
+     * @return L'utilisateur connecté ou un message d'erreur si non connecté
+     */
     @GetMapping("/me")
     public ResponseEntity<?> getConnectedUser(HttpSession session) {
         User user = (User) session.getAttribute("user");

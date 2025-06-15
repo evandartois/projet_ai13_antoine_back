@@ -26,6 +26,15 @@ public class RegisterController {
         return "register";
     }
 
+    /**
+     * Enregistrer un nouvel utilisateur
+     *
+     * @param user              L'utilisateur à enregistrer
+     * @param confirmPassword   Le mot de passe de confirmation
+     * @param avatar            Le fichier d'avatar de l'utilisateur
+     * @param model             Le modèle pour ajouter des attributs à la vue
+     * @return Redirection vers la page de connexion ou affichage d'une erreur
+     */
     @PostMapping("/register")
     public String registerUser(@ModelAttribute("user") User user,
                                @RequestParam("confirmPassword") String confirmPassword,

@@ -31,6 +31,11 @@ public class CanalRestController {
         return ResponseEntity.ok(canalService.getAllCanaux());
     }
 
+    /**
+     * Récupérer les canaux où l'utilisateur est destinataire via une invitation
+     * @param userId L'ID de l'utilisateur
+     * @return La liste des canaux où l'utilisateur est destinataire
+     */
     @PostMapping
     public ResponseEntity<Canal> create(@RequestParam Long adminId, @RequestBody Canal canal) {
         User programmateur = userService.getUserById(adminId).orElseThrow();
@@ -38,6 +43,13 @@ public class CanalRestController {
         return ResponseEntity.ok(canalService.createCanal(canal));
     }
 
+    /*
+        * @DeleteMapping("/delete/{id}")
+        * public ResponseEntity<Void> delete(@PathVariable Long id) {
+        * canalService.deleteCanal(id);
+        * return ResponseEntity.noContent().build();
+        * }
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         canalService.deleteCanal(id);
@@ -58,7 +70,11 @@ public class CanalRestController {
         return ResponseEntity.ok(canaux);
     }
 
-
+    /**
+     * Récupérer les canaux programmés par un utilisateur
+     * @param userId L'ID de l'utilisateur
+     * @return La liste des canaux programmés par l'utilisateur
+     */
     @GetMapping("/programmateur/{userId}")
     public ResponseEntity<List<Canal>> getCanauxProgrammesParUser(@PathVariable Long userId) {
         User user = userService.getUserById(userId).orElseThrow();
@@ -74,6 +90,14 @@ public class CanalRestController {
         return ResponseEntity.ok(canalOpt.get().getProgrammateur());
     }
 
+
+    /**
+     * Mettre à jour un canal
+     * @param id L'ID du canal à mettre à jour
+     * @param adminId L'ID de l'utilisateur qui met à jour le canal
+     * @param canalDetails Les détails du canal mis à jour
+     * @return Le canal mis à jour ou une erreur 404 si le canal n'existe pas
+     */
     @PutMapping("/{id}")
     public ResponseEntity<Canal> updateCanal(@PathVariable Long id,
                                              @RequestParam Long adminId,

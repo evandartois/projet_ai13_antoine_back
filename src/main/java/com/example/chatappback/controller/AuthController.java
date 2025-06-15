@@ -29,6 +29,15 @@ public class AuthController {
         return "redirect:/login";
     }
 
+    /**
+     * Authentification de l'utilisateur
+     *
+     * @param mail              L'email de l'utilisateur
+     * @param password          Le mot de passe de l'utilisateur
+     * @param session           La session HTTP pour stocker l'utilisateur connecté
+     * @param redirectAttributes Pour ajouter des messages flash
+     * @return Redirection vers le tableau de bord utilisateur ou administrateur
+     */
     @PostMapping("/login")
     public String login(@RequestParam String mail,
                         @RequestParam String password,
@@ -63,6 +72,7 @@ public class AuthController {
         }
     }
 
+    // Fonction pour déconnecter l'utilisateur
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();

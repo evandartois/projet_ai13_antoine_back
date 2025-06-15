@@ -15,6 +15,7 @@ public class Invitation {
     private boolean vu;
     private Date dateInvitation;
 
+    // --- Relations ---
     @ManyToOne
     @JoinColumn(name = "canal_id")
     private Canal canal;

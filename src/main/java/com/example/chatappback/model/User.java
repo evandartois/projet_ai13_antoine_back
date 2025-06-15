@@ -32,6 +32,7 @@ public class User {
 
     public User() {}
 
+    // --- Constructeurs ---
     public User(String lastName, String firstName, String mail, String password, boolean admin) {
         this.lastName = lastName;
         this.firstName = firstName;
@@ -79,6 +80,10 @@ public class User {
         System.out.println("Utilisateur ajouté : " + this.firstName + " " + this.lastName);
     }
 
+    /*
+        * Met à jour les informations de l'utilisateur dans la base de données.
+        * @param userRepository Le repository pour accéder aux opérations de la base de données.
+     */
     public void supprimerUser(UserRepository userRepository) {
         if (this.id != null) {
             userRepository.delete(this);
@@ -88,6 +93,10 @@ public class User {
         }
     }
 
+    /*
+        * Met à jour les informations de l'utilisateur dans la base de données.
+        * @param userRepository Le repository pour accéder aux opérations de la base de données.
+     */
     public void desactiverUser(UserRepository userRepository) {
         this.active = false;
         userRepository.save(this);

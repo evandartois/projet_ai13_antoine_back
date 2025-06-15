@@ -39,6 +39,16 @@ public class AdminController {
         }
     }
 
+
+    /**
+     * Modifier un utilisateur
+     * @param id L'identifiant de l'utilisateur à modifier
+     * @param confirmPassword Mot de passe de confirmation
+     * @param updatedUser Les données mises à jour de l'utilisateur
+     * @param avatar Fichier d'avatar (optionnel)
+     * @param model Modèle pour la vue
+     * @return Redirection vers le tableau de bord admin ou affichage d'une erreur
+     */
     @PostMapping("/users/{id}/modifier")
     public String modifierUtilisateur(
             @PathVariable Long id,
@@ -90,6 +100,17 @@ public class AdminController {
         return "redirect:/admin-dashboard";
     }
 
+    /**
+     * Afficher le tableau de bord admin avec la liste des utilisateurs
+     *
+     * @param search  Critère de recherche (optionnel)
+     * @param sort    Champ de tri (par défaut : "lastName")
+     * @param page    Numéro de page (par défaut : 1)
+     * @param connectedUser Utilisateur connecté
+     * @param order   Ordre de tri (asc ou desc, par défaut : asc)
+     * @param model   Modèle pour la vue
+     * @return Nom du template Thymeleaf à afficher
+     */
     @GetMapping
     public String afficherDashboard(
             @RequestParam(value = "search", required = false) String search,
@@ -125,9 +146,6 @@ public class AdminController {
             filteredUsers = filteredUsers.stream().sorted(comparator).toList();
         }
 
-
-
-
         //  Pagination
         int totalPages = (int) Math.ceil((double) filteredUsers.size() / usersPerPage);
         int start = (page - 1) * usersPerPage;
@@ -146,7 +164,13 @@ public class AdminController {
         return "admin-dashboard";
     }
 
-
+    /*
+        * Désactiver un utilisateur
+        * @param id L'identifiant de l'utilisateur à désactiver
+        * @return Redirection vers le tableau de bord admin
+        * @return String
+        * Redirection vers le tableau de bord admin
+     */
     @PostMapping("/users/{id}/desactiver")
     public String desactiverUser(@PathVariable Long id, Model model) {
         boolean success = userService.desactiverUser(id) != null;
@@ -158,6 +182,12 @@ public class AdminController {
         return "redirect:/admin-dashboard";
     }
 
+    /**
+     * Activer un utilisateur
+     *
+     * @param id Identifiant de l'utilisateur à activer
+     * @return Redirection vers le tableau de bord admin
+     */
     @PostMapping("/users/{id}/activer")
     public String activerUser(@PathVariable Long id) {
         userService.activerUser(id);
@@ -202,6 +232,13 @@ public class AdminController {
     }
 
 
+    /**
+     * Afficher les utilisateurs désactivés
+     *
+     * @param search Critère de recherche (optionnel)
+     * @param model  Modèle pour la vue
+     * @return Nom du template Thymeleaf à afficher
+     */
     @GetMapping("/desactives")
     public String afficherUtilisateursDesactives(
             @RequestParam(value = "search", required = false) String search,
@@ -209,6 +246,7 @@ public class AdminController {
     ) {
         List<User> disabledUsers = userService.getUtilisateursDesactives();
 
+        // Filtrage par nom complet
         if (search != null && !search.isBlank()) {
             String query = search.toLowerCase();
             disabledUsers = disabledUsers.stream()
@@ -221,12 +259,26 @@ public class AdminController {
         return "utilisateurs-desactives";
     }
 
+
+    /**
+     * Réactiver un utilisateur désactivé
+     *
+     * @param id Identifiant de l'utilisateur à réactiver
+     * @return Redirection vers la liste des utilisateurs désactivés
+     */
     @PostMapping("/users/{id}/reactiver")
     public String reactiverUtilisateur(@PathVariable Long id) {
         userService.activerUser(id);
         return "redirect:/admin-dashboard/desactives";
     }
 
+    /**
+     * Afficher le formulaire de modification d'un utilisateur
+     *
+     * @param id    Identifiant de l'utilisateur à modifier
+     * @param model Modèle pour la vue
+     * @return Nom du template Thymeleaf à afficher
+     */
     @GetMapping("/users/{id}/modifier")
     public String afficherFormulaireModification(@PathVariable Long id, Model model) {
         Optional<User> user = userService.getUserById(id);
@@ -238,6 +290,12 @@ public class AdminController {
         }
     }
 
+    /**
+     * Supprimer un utilisateur
+     *
+     * @param id Identifiant de l'utilisateur à supprimer
+     * @return Redirection vers le tableau de bord admin
+     */
     @PostMapping("/users/{id}/supprimer")
     public String supprimerUser(@PathVariable Long id) {
         userService.supprimerUser(id);
@@ -250,6 +308,4 @@ public class AdminController {
     public boolean checkMailExists(@RequestParam("mail") String mail) {
         return userService.mailExists(mail);
     }
-
-
 }

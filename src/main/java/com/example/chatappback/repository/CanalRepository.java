@@ -10,7 +10,7 @@ public interface CanalRepository extends JpaRepository<Canal, Long> {
     // Tu peux ajouter ici des méthodes comme :
     List<Canal> findAllByTitreContainingIgnoreCase(String keyword);
 
+    // Liste des canaux créés par un programmateur
     List<Canal> findByProgrammateur(User user);
-
 
 }

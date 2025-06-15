@@ -22,6 +22,7 @@ public class InvitationRestController {
     @Autowired private CanalService canalService;
     @Autowired private InvitationRepository invitationRepository;
 
+    // Fonction pour envoyer une invitation lié à un canal à un user
     @PostMapping
     public ResponseEntity<Invitation> envoyerInvitation(@RequestParam Long expediteurId,
                                                         @RequestParam Long destinataireId,
@@ -34,12 +35,14 @@ public class InvitationRestController {
         return ResponseEntity.ok(invitation);
     }
 
+    // Liste des invitations dans lesquelles un user est participant
     @GetMapping("/destinataire/{userId}")
     public ResponseEntity<List<Invitation>> getInvitationsPourUser(@PathVariable Long userId) {
         User user = userService.getUserById(userId).orElseThrow();
         return ResponseEntity.ok(invitationService.getInvitationsPourUser(user));
     }
 
+    // Liste des users participants d'un canal donné
     @GetMapping("/{canalId}/destinataires")
     public ResponseEntity<List<User>> getDestinatairesByCanal(@PathVariable Long canalId) {
         List<User> participants = invitationService.getDestinatairesDuCanal(canalId);
@@ -47,7 +50,7 @@ public class InvitationRestController {
     }
 
 
-
+    // Liste des invitations emis par un user
     @GetMapping("/expediteur/{userId}")
     public ResponseEntity<List<Invitation>> getInvitationsExpediteur(@PathVariable Long userId) {
         User user = userService.getUserById(userId).orElseThrow();
@@ -77,12 +80,14 @@ public class InvitationRestController {
         return ResponseEntity.ok(nonAcceptees);
     }
 
+    // Fonction permettant d'accepter les invitations
     @PatchMapping("/{id}/accepter")
     public ResponseEntity<Invitation> accepter(@PathVariable Long id) {
         Invitation invitation = invitationService.accepterInvitation(id);
         return ResponseEntity.ok(invitation);
     }
 
+    // Fonction permettant de mettre à jour l'etat de attribut refuser d'une invitation
     @PatchMapping("/{id}/refuser")
     public ResponseEntity<?> refuserInvitation(@PathVariable Long id) {
         invitationService.refuserInvitation(id);
@@ -90,12 +95,14 @@ public class InvitationRestController {
     }
 
 
+    // Fonction pour supprimer une invitation
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> supprimer(@PathVariable Long id) {
         invitationService.supprimerInvitation(id);
         return ResponseEntity.noContent().build();
     }
 
+    // Liste des canaux dans lesquelles un user est participant
     @GetMapping("/all/{userId}")
     public ResponseEntity<List<Canal>> getAllCanauxPourUser(@PathVariable Long userId) {
         User user = userService.getUserById(userId).orElseThrow();

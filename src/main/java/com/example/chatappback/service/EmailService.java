@@ -19,7 +19,12 @@ public class EmailService {
         this.emailSender = emailSender;
     }
 
-    // Method to send a simple email
+    /*  Cette méthode envoie un email simple.
+        Elle utilise JavaMailSender pour envoyer un email avec les paramètres fournis.
+        @param to L'adresse email du destinataire
+        @param subject Le sujet de l'email
+        @param message Le corps du message de l'email
+    */
     public void sendEmail(String to, String subject, String message) {
         SimpleMailMessage email = new SimpleMailMessage();
         email.setFrom(username); // Sender email

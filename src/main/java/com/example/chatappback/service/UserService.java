@@ -19,7 +19,13 @@ public class UserService {
     @Autowired
     private CanalRepository canalRepository;
 
-    // Ajouter un nouvel utilisateur
+    /*
+        * Ajouter ou mettre à jour un utilisateur.
+        * Si l'utilisateur n'a pas d'ID, il s'agit d'une création.
+        * Si l'utilisateur a un ID, il s'agit d'une mise à jour.
+        * La méthode gère également le mot de passe :
+        * - Si un mot de passe est fourni, il est haché avec BCrypt.
+     */
     public User ajouterUser(User user) {
         // Si c'est une création
         if (user.getId() == null) {
@@ -47,7 +53,11 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
-    // Désactiver un utilisateur
+    /*
+        Désactiver un utilisateur par son ID.
+        Met à jour l'état de l'utilisateur pour le marquer comme inactif.
+        Retourne l'utilisateur désactivé ou null si l'utilisateur n'existe pas.
+     */
     public User desactiverUser(Long id) {
         Optional<User> userOpt = userRepository.findById(id);
         if (userOpt.isPresent()) {
@@ -87,6 +97,11 @@ public class UserService {
         return null;
     }
 
+    /*
+        Met à jour les informations d'un utilisateur.
+        Vérifie d'abord si l'utilisateur existe, puis met à jour ses informations.
+        Si l'utilisateur n'existe pas, une exception est levée.
+     */
     public void updateUser(User user) {
         User existing = userRepository.findById(user.getId())
                 .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
